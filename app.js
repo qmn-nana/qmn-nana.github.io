@@ -1,0 +1,214 @@
+const main = document.querySelector('#main');
+const asset = name => 'assets/' + name + '.webp';
+const number = n => String(n).padStart(2, '0');
+const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间设计', song:'宋式餐厅空间设计', han:'汉服专卖店空间设计'};
+const groups = {
+  residential: {title:'居住空间设计', en:'Residential Design', ids:['home','suyun'], back:'#top'},
+  commercial: {title:'商业空间设计', en:'Commercial Design', ids:['song','han'], back:'#top'},
+  graphic: {title:'平面设计', en:'Graphic Design', ids:['graphic','field'], back:'#contents'},
+  research: {title:'空间研究与图纸', en:'Studies & Drawings', ids:['mirror','heal','drawing'], back:'#contents'}
+};
+const boardItems = [
+ {id:'suyun-board',title:'素韵 · 毕业设计展板',project:'suyun',image:'suyun-board',original:true},
+ {id:'home-board',title:'雅居 · 住宅空间展板',project:'home',image:'home-polished',highlights:['entry','bedrooms','kitchen','plans','finishes','elevations']},
+ {id:'song-board',title:'晋味宋坊 · 餐饮空间展板',project:'song',image:'song-polished',highlights:['reception','booths','private-rooms','plans','finishes','elevations']},
+ {id:'han-board',title:'汉服专卖店 · 零售空间展板',project:'han',image:'han-polished',highlights:['facade','fitting','plans','finishes','elevation','axonometric']},
+ {id:'field-board',title:'艺术设计考察展板',project:'field',image:'field',original:true}
+];
+const projectTitle = project => projectNames[project.id] || project.title;
+function heading(en, title) {
+  return '<p class="eyebrow">'+en+'</p><h1>'+title+'</h1>';
+}
+function cover(thanks = false) {
+  return `<a class="sheet cover ${thanks ? 'thanks' : ''}" href="${thanks ? '#top' : '#contents'}" aria-label="${thanks ? '感谢观看，返回封面' : '作品集封面，打开目录'}"><div class="binding" aria-hidden="true"><i></i><i></i><i></i></div><div class="cover-meta"><span>Qu Mengna</span><span>Environmental Design.<br>Visual Communication.</span></div><div class="cover-title"><h1>${thanks ? '感谢观看' : '作品集'}</h1><p>居住空间 / 商业空间 / 平面设计</p><p class="english">Residential / Commercial / Graphic Design</p></div><span class="spark spark-one" aria-hidden="true">✧</span><span class="spark spark-two" aria-hidden="true">✧</span><p class="cover-word">${thanks ? 'Thank You' : 'Portfolio'}</p><span class="page-action">${thanks ? '返回封面' : '打开目录'} ↗</span></a>`;
+}
+function aboutCard() {
+  return `<a class="sheet about-card" href="#about"><div class="ornament"><p class="eyebrow">ABOUT ME / 2026</p><div class="about-layout"><div><h2>关于我</h2><h3>屈梦娜</h3><p>环境艺术设计 · 本科在读</p><p>从居住与商业空间，到图文版式。<br>关注功能、材料与阅读的节奏，<br>让设计回应具体的使用需求。</p><p class="small">AutoCAD / 3ds Max / SketchUp<br>D5 / Photoshop</p></div><figure><span class="script">About Me</span><img src="${asset('portrait')}" alt="屈梦娜简历照片"></figure></div><span class="page-action">阅读个人简历 ↗</span></div></a>`;
+}
+function contentsCard() {
+  return `<section class="sheet contents-card" id="contents">
+    <p class="script">Contents</p><h2>目录</h2>
+    <div class="contents-links">
+      <a href="#about"><span>01</span>个人简历<small>About Me</small></a>
+      <a href="#residential"><span>02</span>居住空间设计<small>Residential Design</small></a>
+      <a href="#commercial"><span>03</span>商业空间设计<small>Commercial Design</small></a>
+      <a href="#boards"><span>04</span>展板设计<small>Presentation Boards</small></a>
+    </div>
+    <div class="lace" aria-hidden="true"></div>
+  </section>`;
+}
+function chapterCard(group, imageName, index, reverse = false) {
+  const data = groups[group];
+  return `<a class="sheet chapter ${reverse ? 'reverse' : ''}" href="#${group}"><div class="chapter-copy"><p class="eyebrow">PROJECT ${index}</p><h2>${data.title}</h2><p class="script">${data.en}</p><p class="small">${group === 'residential' ? '小型居住空间 / 别墅居住空间' : '宋式餐厅 / 汉服专卖店'}</p><span class="page-action">打开项目分类 ↗</span></div><img src="${asset(imageName)}" alt="${data.title}作品预览" loading="lazy"></a>`;
+}
+function projectCard(project, index) {
+  const [name, label] = project.albums[0].images[0];
+  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
+}
+function boardChapter() {
+ return '<a class="sheet chapter" href="#boards"><div class="chapter-copy"><p class="eyebrow">PROJECT THREE</p><h2>展板设计</h2><p class="script">Presentation<br>Boards</p><p class="small">住宅 / 餐饮 / 零售 / 考察</p><span class="page-action">打开项目展板 ↗</span></div><img class="board-preview" src="'+asset('suyun-board')+'" alt="素韵项目展板" loading="lazy"></a>';
+}
+function renderBoards() {
+ main.innerHTML = '<a class="back" href="#top">← 返回作品集</a><div class="section-heading">'+heading('PRESENTATION BOARDS','展板设计')+'<p>项目的设计概念、效果与图纸，汇集在一张展板里。</p></div>'+boardItems.map((board,i) => '<a class="sheet project-card" href="#board/'+board.id+'"><div class="project-card-copy"><p class="eyebrow">BOARD '+number(i+1)+'</p><h2>'+board.title+'</h2><p class="small">'+(board.original?'原有展板':'项目汇总展板')+'</p><span class="page-action">查看完整展板 ↗</span></div><img class="board-preview" src="'+asset(board.image)+'" alt="'+board.title+'" loading="lazy"></a>').join('');
+}
+function renderBoard(board) {
+  const project = projects.find(item => item.id === board.project);
+  let content;
+  if (board.original) {
+    currentImages = [[board.image, board.title]];
+    content = `<section class="sheet full-board">
+      <h1>${board.title}</h1>${photoButton(currentImages[0], 0)}
+    </section>`;
+  } else {
+    const highlights = board.highlights.map(id => project.albums.find(item => item.id === id).images[0]);
+    currentImages = [project.albums[0].images[0], ...highlights];
+    content = `<article class="sheet composed-board">
+      <header><p class="eyebrow">DESIGN PRESENTATION / QU MENGNA</p><h1>${project.title}</h1><p>${projectTitle(project)}</p></header>
+      <div class="board-hero">${photoButton(currentImages[0], 0)}</div>
+      <section><h2>设计概念</h2><p>${project.summary}</p></section>
+      <div class="board-mosaic">${highlights.map((photo, index) => `
+        <figure>${photoButton(photo, index + 1, 'lazy')}<figcaption>${photo[1]}</figcaption></figure>
+      `).join('')}</div>
+      <footer><span>屈梦娜 / ${project.type}</span><span>效果图为设计表达</span></footer>
+    </article>`;
+  }
+  main.innerHTML = `<a class="back" href="#boards">← 返回展板设计</a>
+    ${content}<a class="back" href="#project/${project.id}">继续阅读项目内容 ↗</a>`;
+}
+function renderHome() {
+  main.innerHTML = cover() + aboutCard() + contentsCard() + chapterCard('residential','home-polished','ONE') + chapterCard('commercial','song-polished','TWO',true) + boardChapter() + cover(true);
+}
+function renderGroup(id) {
+  const group = groups[id];
+  main.innerHTML = `<a class="back" href="${group.back}">← 返回作品集</a><div class="section-heading">${heading(group.en,group.title)}<p>点击卡片，阅读每一个项目的设计内容。</p></div>` + group.ids.map((id,i) => projectCard(projects.find(p => p.id === id),i)).join('');
+}
+function renderAbout() {
+  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume"><div class="resume-top"><div>${heading('ABOUT ME','屈梦娜')}<p>室内设计 · 平面设计</p></div><img src="${asset('portrait')}" alt="屈梦娜简历照片"></div><div class="resume-columns"><section><h2>教育背景</h2><p class="date">2025—2027 · 预计毕业</p><h3>山西工程科技职业大学</h3><p>环境艺术设计 · 本科在读</p><p class="date">2022—2025</p><h3>山西职业技术学院</h3><p>建筑室内设计 · 专科</p><h2>专业技能</h2><p>AutoCAD 图纸绘制<br>3ds Max / SketchUp 空间建模<br>D5 空间渲染<br>Photoshop 图像处理与版式表达</p></section><section><h2>实践经历</h2><h3>山西太有文化创意有限公司</h3><p class="date">设计师助理 · 实习 1 个月</p><p>参与 CAD 图纸绘制，配合设计师开展设计辅助工作。</p><h2>校园经历</h2><h3>室内设计社团 · 社长</h3><p>参与策划与组织社团活动，带领成员学习专业知识，配合指导老师开展团队协作。</p><h3>班级宣传委员</h3><p>参与班级活动宣传与总结。</p></section></div></section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
+}
+function groupFor(project) {
+  return Object.keys(groups).find(id => groups[id].ids.includes(project.id));
+}
+let currentImages = [];
+
+function photoButton([name, label], index, loading = 'eager') {
+  return `<button class="image-button" type="button" data-photo="${index}" aria-label="放大查看${label}">
+    <img src="${asset(name)}" alt="${label}" loading="${loading}" decoding="async">
+  </button>`;
+}
+
+function albumCard(project, collection) {
+  const [cover, ...more] = collection.images.slice(0, 3);
+  const images = ([name]) => `<img src="${asset(name)}" alt="" loading="lazy" decoding="async">`;
+  const extra = more.length ? `<span class="album-preview-extra">${more.map(images).join('')}</span>` : '';
+  return `<a class="sheet detail-card album-card" href="#project/${project.id}/${collection.id}">
+    <div class="album-card-heading"><h3>${collection.title}</h3><span class="image-count">${collection.images.length} 张</span></div>
+    <span class="album-preview ${extra ? 'has-extra' : ''} ${collection.fit === 'contain' ? 'contain-images' : ''}">${images(cover)}${extra}</span>
+    <span class="album-card-action">查看图集</span>
+  </a>`;
+}
+
+function renderProject(project) {
+  const group = groupFor(project);
+  currentImages = project.albums[0].images;
+  main.innerHTML = `<a class="back" href="#${group}">← 返回${groups[group].title}</a>
+    <section class="sheet project-opening">
+      <div>${heading(project.en, projectTitle(project))}
+        ${projectNames[project.id] ? '<h2>' + project.title + '</h2>' : ''}
+        <p>${project.summary}</p>${project.note ? '<p class="small">' + project.note + '</p>' : ''}
+      </div>
+      ${photoButton(currentImages[0], 0)}
+    </section>
+    <h2 class="albums-heading">项目图集</h2>
+    <div class="detail-grid album-grid">${project.albums.map(collection => albumCard(project, collection)).join('')}</div>
+    <a class="back bottom-back" href="#${group}">← 返回${groups[group].title}</a>`;
+}
+
+function renderAlbum(project, collection) {
+  currentImages = collection.images;
+  const back = `<a class="back" href="#project/${project.id}">← 返回${project.title}</a>`;
+  main.innerHTML = `${back}
+    <div class="album-heading">
+      <p class="album-project">${project.title}</p>
+      <h1>${collection.title}</h1>
+      <p class="image-count">${currentImages.length} 张</p>
+    </div>
+    <div class="detail-grid album-images ${currentImages.length === 1 ? 'single-image' : ''}">
+      ${currentImages.map((photo, index) => `<figure class="sheet detail-card">
+        ${photoButton(photo, index, index < 2 ? 'eager' : 'lazy')}
+        <figcaption>${photo[1]}</figcaption>
+      </figure>`).join('')}
+    </div>
+    <div class="bottom-back">${back}</div>`;
+}
+
+function renderRoute() {
+  const [page, id, albumId] = location.hash.slice(1).split('/');
+  const project = page === 'project' && projects.find(item => item.id === id);
+  const collection = project && project.albums.find(item => item.id === albumId);
+  const board = page === 'board' && boardItems.find(item => item.id === id);
+  if (viewer.open) viewer.close();
+  currentImages = [];
+  if (collection) renderAlbum(project, collection);
+  else if (project) renderProject(project);
+  else if (page === 'boards') renderBoards();
+  else if (board) renderBoard(board);
+  else if (Object.hasOwn(groups, page)) renderGroup(page);
+  else if (page === 'interior') renderGroup('residential');
+  else if (page === 'about') renderAbout();
+  else renderHome();
+  const title = main.querySelector('h1');
+  document.title = title.textContent + ' · 屈梦娜';
+  window.scrollTo({top: 0, behavior: 'instant'});
+  if (page === 'contents' || page === 'works') {
+    document.getElementById('contents').scrollIntoView({behavior: 'instant'});
+  }
+  if (project || board) {
+    title.tabIndex = -1;
+    title.focus({preventScroll: true});
+  }
+}
+const viewer = document.querySelector('#viewer');
+const fullImage = document.querySelector('#full-image');
+const caption = document.querySelector('#viewer-caption');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const zoom = document.querySelector('#zoom');
+const imageFrame = fullImage.parentElement;
+let photoIndex = 0;
+function setZoom(expanded) {
+  imageFrame.classList.toggle('zoomed', expanded);
+  zoom.setAttribute('aria-pressed', String(expanded));
+  zoom.textContent = expanded ? '适应窗口' : '放大';
+  imageFrame.scrollTo(0, 0);
+}
+function showPhoto(index) {
+  const photo = currentImages[index];
+  if (!photo) return;
+  photoIndex = index;
+  const [name, label] = photo;
+  fullImage.src = asset(name);
+  fullImage.alt = label;
+  caption.textContent = `${number(index+1)} / ${number(currentImages.length)} · ${label}`;
+  prev.disabled = index === 0;
+  next.disabled = index === currentImages.length - 1;
+  setZoom(false);
+}
+main.addEventListener('click', event => {
+  const button = event.target.closest('[data-photo]');
+  if (!button) return;
+  showPhoto(Number(button.dataset.photo));
+  viewer.showModal();
+});
+document.querySelector('#close').addEventListener('click',() => viewer.close());
+prev.addEventListener('click',() => showPhoto(photoIndex-1));
+next.addEventListener('click',() => showPhoto(photoIndex+1));
+zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+viewer.addEventListener('click',event => { if(event.target === viewer) viewer.close(); });
+viewer.addEventListener('keydown',event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+window.addEventListener('hashchange',renderRoute);
+renderRoute();
