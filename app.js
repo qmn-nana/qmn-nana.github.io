@@ -22,7 +22,7 @@ function aboutCard() {
 function contentsCard() {
   return `<section class="sheet contents-card" id="contents">
     <p class="script">Contents</p><h2>目录</h2>
-    <div class="contents-links">
+    <div class="contents-links" role="navigation" aria-label="作品集目录" tabindex="-1">
       <a href="#about"><span>01</span>个人简历<small>About Me</small></a>
       <a href="#residential"><span>02</span>居住空间设计<small>Residential Design</small></a>
       <a href="#commercial"><span>03</span>商业空间设计<small>Commercial Design</small></a>
@@ -53,7 +53,7 @@ function posterChapter() {
   </a>`;
 }
 function renderHome() {
-  main.innerHTML = cover() + aboutCard() + contentsCard() + chapterCard('residential','maple8','ONE') + chapterCard('commercial','silk0','TWO',true) + posterChapter() + cover(true);
+  main.innerHTML = cover() + contentsCard() + aboutCard() + chapterCard('residential','maple8','ONE') + chapterCard('commercial','silk0','TWO',true) + posterChapter() + cover(true);
 }
 function renderGroup(id) {
   const group = groups[id];
@@ -371,7 +371,11 @@ renderRoute();
       let link=card.getAttribute('href')||'#contents';
       let [text,pose]=hints[link]||['浏览作品目录','lean'];
       let target=null;
-      if(card.id==='contents'){text='点击看居住空间';pose='read';link='#residential'}
+      if(card.id==='contents'){
+        text='点选目录，看看你感兴趣的内容';
+        pose='read';
+        target=card.querySelector('.contents-links');
+      }
       if(card.matches('.project-card')){
         const title=card.querySelector('h2').textContent.split(' · ')[0];
         text='点击看「'+title+'」';pose=poses[i%poses.length];
@@ -390,7 +394,14 @@ renderRoute();
       icon.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
       icon.style.setProperty('--angle',link==='#top'?'-90deg':target?.matches('button')?'-45deg':target?'90deg':'0deg');
       bubble.append(icon);
-      if(target)a.onclick=e=>{e.preventDefault();if(target.matches('button'))target.click();else target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})};
+      if(target)a.onclick=e=>{
+        const isContents=card.id==='contents';
+        if(isContents&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;
+        e.preventDefault();
+        if(target.matches('button'))return target.click();
+        if(isContents)target.focus({preventScroll:true});
+        target.scrollIntoView({block:isContents?'center':'start',behavior:reduced.matches?'instant':'smooth'});
+      };
       slot.append(a);card.before(slot);observer?.observe(card);
       if(!i)first=a.querySelector('.nana');
     });
