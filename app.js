@@ -231,7 +231,7 @@ function renderRoute() {
   } else if (collection) renderAlbum(project, collection);
   else if (project) renderProject(project);
   else if (page === 'boards' || page === 'board') renderGroup('posters');
-  else if (Object.hasOwn(groups, page)) renderGroup(page);
+  else if (Object.prototype.hasOwnProperty.call(groups, page)) renderGroup(page);
   else if (page === 'interior') renderGroup('residential');
   else if (page === 'about') renderAbout();
   else renderHome();
@@ -296,7 +296,8 @@ function syncBar() {
   document.documentElement.style.setProperty('--nav-height',bar.offsetHeight+'px');
 }
 function syncUp(){up.hidden = window.scrollY < 100}
-new ResizeObserver(syncBar).observe(bar);
+if(window.ResizeObserver)new ResizeObserver(syncBar).observe(bar);
+else window.addEventListener('resize',syncBar);
 window.addEventListener('scroll',syncUp,{passive:true});
 up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 bar.addEventListener('click',e=>{
@@ -314,29 +315,26 @@ renderRoute();
   const intro=document.querySelector('#hello'), guide=document.querySelector('#guide');
   const hero=intro.querySelector('.nana');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const home=()=>!location.hash || location.hash==='#top';
-  const sprite=(el,row,i)=>{
-    const key=row===2?'jumping':'waving';
-    el.style.backgroundImage='url(assets/nana-'+key+'.webp)';
-    el.style.backgroundSize='500% 100%';
-    el.style.backgroundPosition=(25*(row?i:0))+'% 0';
-  };
-  let timer,finishTimer;
-  function play(el,row,cycles=1){
-    clearTimeout(timer);
-    const times=[[310,140,140,150,140,420],[150,170,180,280],[140,140,140,140,280]][row];
-    let i=0;
-    function step(){
-      if(reduced.matches || document.hidden){sprite(el,0,0);return}
-      sprite(el,row,i);
-      timer=setTimeout(()=>{
-        if(++i<times.length)step();
-        else if(--cycles>0){i=0;step()}
-        else if(row)play(el,0,Infinity);
-        else sprite(el,0,0);
-      },times[i]);
-    }
-    step();
+  // The small wave is bundled with the page. Other poses can arrive independently.
+  function loadSheet(name, loaded){
+    const img=new Image();
+    img.onload=async()=>{
+      if(img.decode){
+        try { await img.decode() } catch { return }
+      }
+      if(img.naturalWidth)loaded();
+    };
+    img.src='assets/'+name+'.webp';
+  }
+  let jumpReady=false, posesReady=false, waveReady=false;
+  loadSheet('nana-poses',()=>{
+    posesReady=true;
+    document.documentElement.classList.add('poses-ready');
+  });
+  loadSheet('nana',()=>document.documentElement.classList.add('nana-ready'));
+  if(!reduced.matches){
+    loadSheet('nana-waving',()=>{waveReady=true});
+    loadSheet('nana-jumping',()=>{jumpReady=true});
   }
   const hints={
     '#contents':['点击打开目录','point'],
@@ -354,14 +352,14 @@ renderRoute();
     main.querySelectorAll('.escort').forEach(n=>n.remove());
     const cards=[...main.querySelectorAll(':scope > .sheet,:scope > .detail-grid')];
     first=null;
-    observer=new IntersectionObserver(entries=>{
+    if(window.IntersectionObserver)observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
         const card=entry.target,slot=card.previousElementSibling;
         if(!slot?.matches('.escort'))continue;
         if(!entry.isIntersecting){slot.classList.remove('arrived');continue}
         if(slot.classList.contains('arrived'))continue;
         slot.classList.add('arrived');
-        if(reduced.matches)continue;
+        if(reduced.matches || !card.animate)continue;
         const sign=entry.boundingClientRect.top<0?-1:1;
         if(slot===first?.closest('.escort')&&intro.returnValue==='land'){intro.returnValue='';continue}
         slot.querySelector('a').animate([{opacity:0,transform:'translateY('+sign*15+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,easing:'ease-out'});
@@ -393,62 +391,134 @@ renderRoute();
       icon.style.setProperty('--angle',link==='#top'?'-90deg':target?.matches('button')?'-45deg':target?'90deg':'0deg');
       bubble.append(icon);
       if(target)a.onclick=e=>{e.preventDefault();if(target.matches('button'))target.click();else target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})};
-      slot.append(a);card.before(slot);observer.observe(card);
+      slot.append(a);card.before(slot);observer?.observe(card);
       if(!i)first=a.querySelector('.nana');
     });
     if(['#contents','#works'].includes(location.hash))document.getElementById('contents')?.scrollIntoView({behavior:'instant'});
   }
-  function finish(skip){
-    if(!intro.open)return;
-    clearTimeout(finishTimer);
-    hero.getAnimations().forEach(a=>a.cancel());const a=hero.getBoundingClientRect();
-    intro.close(skip?'skip':'land');sync();
-    if(!skip && !reduced.matches && first){
-      const b=first.getBoundingClientRect();
-      const ghost=hero.cloneNode(true);
-      ghost.style.cssText+=';position:fixed;pointer-events:none;z-index:18;margin:0;left:'+a.x+'px;top:'+a.y+'px;width:'+a.width+'px';
-      document.body.append(ghost);
-      const flight=ghost.animate([{transform:'none'},{transform:'translate('+(b.x+b.width/2-a.x-a.width/2)+'px,'+(b.y+b.height/2-a.y-a.height/2)+'px) scale('+b.width/a.width+')'}],{duration:700,easing:'cubic-bezier(.45,0,.17,1)'});
-      first.parentNode.animate([{opacity:0},{opacity:1}],{delay:650,duration:200,fill:'backwards'});
-      flight.onfinish=()=>ghost.remove();
-      window.addEventListener('scroll',()=>ghost.remove(),{once:true});
+  // Count only foreground time. A background tab must not use up the greeting.
+  let pending=true, elapsed=0, lastTick=null, raf=0, peek=null;
+  let phase='', frame=-1, sheet='', entryTime=0, waveTime=0;
+  const jumpDuration=700, waveDuration=780;
+  function draw(name,index){
+    if(sheet!==name){
+      sheet=name;
+      hero.style.backgroundImage=name==='compact'?'var(--nana-wave)':'url(assets/nana-'+name+'.webp)';
+    }
+    if(frame!==index){
+      frame=index;
+      hero.style.backgroundPosition=(25*index)+'% 0';
     }
   }
-  intro.oncancel=e=>{e.preventDefault();finish(true)};
-  document.querySelector('#skip-intro').onclick=()=>finish(true);
-  new MutationObserver(()=>{if(ready&&!intro.open&&!main.querySelector('.escort'))sync()}).observe(main,{childList:true});
-  window.addEventListener('hashchange',()=>{if(intro.open)finish(true)});
-  function startIntro(){
+  function step(now){
+    if(!intro.hasAttribute('open') || document.hidden)return;
+    if(lastTick!==null)elapsed+=Math.min(100,Math.max(0,now-lastTick));
+    lastTick=now;
+    if(elapsed>=2980){finish(false);return}
 
-    ready=true;
-    if(!home()||reduced.matches||scrollY>30||innerHeight<270||performance.now()>4000){sync();return}
-    intro.showModal();
-    const peek=document.createElement('div');
-    peek.className='peek';
-    hero.before(peek);
-    hero.style.visibility='hidden';
-    const bounce=()=>{
-      if(!intro.open)return;
-      peek.remove();
+    // Give cached artwork a few frames to decode without waiting on the network.
+    if(!phase && elapsed>=90){
+      if(posesReady){
+        phase='peek';
+        peek=document.createElement('div');
+        peek.className='peek';
+        hero.before(peek);
+      } else phase='enter';
+    }
+    if(phase==='peek' && elapsed>=700){
+      peek.remove(); peek=null;
+      phase='enter';
+    }
+    if(phase==='enter'){
+      phase=jumpReady?'jump':'wave';
+      entryTime=elapsed;
+      waveTime=elapsed+(jumpReady?jumpDuration:0);
       hero.style.visibility='';
-      play(hero,2);
-      hero.animate([{transform:'translateY(18px) scale(.78)',opacity:0},{transform:'translateY(-12px) scale(1.04)',opacity:1,offset:.42},{transform:'translateY(3px) scale(.98)',offset:.78},{transform:'none'}],{duration:690,easing:'ease-out'});
-      setTimeout(()=>{if(intro.open)play(hero,1,2)},710);
-    };
-    setTimeout(bounce,620);
-    finishTimer=setTimeout(()=>finish(false),2980);
-  };
-  function bypass(){ready=true;sync()}
-  if(!home()||reduced.matches)bypass();
-  else {
-    const preload=['poses','waving','jumping'].map(name=>{
-      const image=new Image();
-      image.src='assets/nana-'+name+'.webp';
-      return image.decode();
-    });
-    Promise.race([Promise.all(preload),new Promise(resolve=>setTimeout(()=>resolve(null),3500))])
-      .then(result=>result?startIntro():bypass(),bypass);
+      hero.animate?.([
+        {transform:'translateY(18px) scale(.78)',opacity:0},
+        {transform:'translateY(-12px) scale(1.04)',opacity:1,offset:.42},
+        {transform:'translateY(3px) scale(.98)',offset:.78},
+        {transform:'none'}
+      ],{duration:690,easing:'ease-out'});
+    }
+    if(phase==='jump'){
+      const age=elapsed-entryTime;
+      if(age<jumpDuration)draw('jumping',Math.floor(age*5/jumpDuration));
+      else phase='wave';
+    }
+    if(phase==='wave'){
+      const age=(elapsed-waveTime)%waveDuration;
+      // The fifth slot in both wave strips is empty.
+      const index=age<150?0:age<320?1:age<500?2:3;
+      draw(waveReady?'waving':'compact',elapsed>2890?0:index);
+    }
+    raf=requestAnimationFrame(step);
   }
+  function finish(skip){
+    if(ready)return;
+    pending=false;
+    cancelAnimationFrame(raf);
+    peek?.remove();peek=null;
+    hero.getAnimations?.().forEach(a=>a.cancel());
+    const from=intro.hasAttribute('open') && hero.getBoundingClientRect();
+    if(intro.hasAttribute('open')){
+      const result=skip?'skip':'land';
+      if(typeof intro.close==='function')intro.close(result);
+      else {intro.removeAttribute('open');intro.returnValue=result}
+    }
+    hero.style.visibility='';
+    ready=true;
+    sync();
+    if(skip || !from || reduced.matches || !first || !hero.animate)return;
+    const to=first.getBoundingClientRect();
+    if(to.bottom<=bar.offsetHeight || to.top>=innerHeight || !from.width)return;
+    const ghost=hero.cloneNode(true);
+    ghost.setAttribute('aria-hidden','true');
+    ghost.style.cssText+=';position:fixed;pointer-events:none;z-index:18;margin:0;left:'+from.x+'px;top:'+from.y+'px;width:'+from.width+'px';
+    document.body.append(ghost);
+    const flight=ghost.animate([{transform:'none',opacity:1},{opacity:1,offset:.74},{opacity:0,transform:'translate('+(to.x+to.width/2-from.x-from.width/2)+'px,'+(to.y+to.height/2-from.y-from.height/2)+'px) scale('+to.width/from.width+')'}],{duration:700,easing:'cubic-bezier(.45,0,.17,1)'});
+    const reveal=first.parentNode.animate([{opacity:0},{opacity:1}],{delay:540,duration:160,fill:'backwards'});
+    function land(){
+      ghost.remove();reveal.cancel();
+      window.removeEventListener('scroll',land);
+      window.removeEventListener('hashchange',land);
+    }
+    flight.onfinish=land;
+    window.addEventListener('scroll',land,{once:true});
+    window.addEventListener('hashchange',land,{once:true});
+  }
+  function startIntro(){
+    if(!pending)return;
+    if(reduced.matches){finish(true);return}
+    if(document.hidden)return;
+    pending=false;
+    hero.style.visibility='hidden';
+    if(typeof intro.showModal==='function')intro.showModal();
+    else intro.setAttribute('open','');
+    raf=requestAnimationFrame(step);
+  }
+  function visibility(){
+    if(pending){startIntro();return}
+    if(!intro.hasAttribute('open'))return;
+    cancelAnimationFrame(raf);
+    lastTick=null;
+    for(const a of intro.getAnimations?.({subtree:true}) || []){
+      if(document.hidden)a.pause();
+      else if(a.playState==='paused')a.play();
+    }
+    if(!document.hidden)raf=requestAnimationFrame(step);
+  }
+  intro.oncancel=e=>{e.preventDefault();finish(true)};
+  intro.addEventListener('close',()=>finish(true));
+  if(!intro.showModal)document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && intro.hasAttribute('open'))finish(true);
+  });
+  document.querySelector('#skip-intro').onclick=()=>finish(true);
+  new MutationObserver(()=>{if(ready&&!intro.hasAttribute('open')&&!main.querySelector('.escort'))sync()}).observe(main,{childList:true});
+  window.addEventListener('hashchange',()=>finish(true));
+  document.addEventListener('visibilitychange',visibility);
+  reduced.addEventListener?.('change',()=>{if(reduced.matches)finish(true)});
+  startIntro();
 })();
 
 
