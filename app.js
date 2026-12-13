@@ -238,20 +238,11 @@ renderRoute();
 
 (() => {
   const intro=document.querySelector('#hello'), guide=document.querySelector('#guide');
-  const hero=intro.querySelector('.nana'), mini=guide.querySelector('.nana');
+  const hero=intro.querySelector('.nana');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const home=()=>!location.hash || location.hash==='#top';
   const sprite=(el,row,i)=>el.style.backgroundPosition=(20*i)+'% '+(50*row)+'%';
   let timer,finishTimer;
-  function place(){
-    const cover=main.querySelector(".cover");
-    if(!cover)return;
-    const r=cover.getBoundingClientRect();
-    guide.style.left=Math.max(0,r.left-12)+"px";
-    guide.style.top=(scrollY+r.bottom-guide.offsetHeight-3)+"px";
-  }
-  window.addEventListener("resize",place);
-  new ResizeObserver(place).observe(main);
   function play(el,row,cycles=1){
     clearTimeout(timer);
     const times=[[310,140,140,150,140,420],[150,170,180,280],[140,140,140,140,280]][row];
@@ -268,37 +259,99 @@ renderRoute();
     }
     step();
   }
+  const hints={
+    '#contents':['先从目录开始吧','point'],
+    '#about':['认识一下设计师','lean'],
+    '#residential':['一起看看四套住宅','read'],
+    '#commercial':['来逛逛店铺和餐厅','point'],
+    '#posters':['看看海报里的细节','lens'],
+    '#top':['谢谢来访，回到封面','wave']
+  };
+  let observer,first,ready=false;
+  const poses=['lean','point','read','lens','wave','jump'];
   function sync(){
-    guide.hidden=!home() || intro.open;
-    clearTimeout(timer);
-    if(!guide.hidden){place();play(mini,0,Infinity)}
+    if(!ready || intro.open)return;
+    observer?.disconnect();
+    main.querySelectorAll('.escort').forEach(n=>n.remove());
+    const cards=[...main.querySelectorAll(':scope > .sheet,:scope > .detail-grid')];
+    first=null;
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        const card=entry.target,slot=card.previousElementSibling;
+        if(!slot?.matches('.escort'))continue;
+        if(!entry.isIntersecting){slot.classList.remove('arrived');continue}
+        if(slot.classList.contains('arrived'))continue;
+        slot.classList.add('arrived');
+        if(reduced.matches)continue;
+        const sign=entry.boundingClientRect.top<0?-1:1;
+        if(slot===first?.closest('.escort')&&intro.returnValue==='land'){intro.returnValue='';continue}
+        slot.querySelector('a').animate([{opacity:0,transform:'translateY('+sign*15+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,easing:'ease-out'});
+        slot.querySelector('span').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}],{duration:290,delay:210,fill:'backwards'});
+        card.animate([{opacity:.62,translate:'0 '+sign*10+'px'},{opacity:1,translate:'0 0'}],{duration:450,easing:'ease-out'});
+      }
+    },{rootMargin:'-6% 0px -3% 0px'});
+    cards.forEach((card,i)=>{
+      let link=card.getAttribute('href')||'#contents';
+      let [text,pose]=hints[link]||['浏览作品目录','lean'];
+      let target=null;
+      if(card.id==='contents'){text='先看居住空间？';pose='read';link='#residential'}
+      if(card.matches('.project-card')){
+        const title=card.querySelector('h2').textContent.split(' · ')[0];
+        text='打开「'+title+'」';pose=poses[i%poses.length];
+      }
+      if(card.matches('.resume')){text='看看设计理念';pose='lean';target=main.querySelector('.philosophy')}
+      if(card.matches('.philosophy')){text='去看作品目录';pose='read'}
+      if(card.matches('.project-opening')){text='往下看项目图集';pose='point';target=main.querySelector('.album-grid')}
+      if(card.matches('.album-grid')){text='打开第一组图';pose='read';link=card.querySelector('a').hash}
+      if(card.matches('.album-images,.full-board')){text='点这里放大看';pose='lens';target=card.querySelector('[data-photo]')}
+      const slot=document.createElement('div'),a=guide.cloneNode(true);
+      slot.className='escort';a.removeAttribute('id');a.hidden=false;a.className='host '+pose;
+      a.href=link;a.setAttribute('aria-label',text);a.querySelector('span').textContent=text+' ↗';
+      if(target)a.onclick=e=>{e.preventDefault();if(target.matches('button'))target.click();else target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})};
+      slot.append(a);card.before(slot);observer.observe(card);
+      if(!i)first=a.querySelector('.nana');
+    });
+    if(['#contents','#works'].includes(location.hash))document.getElementById('contents')?.scrollIntoView({behavior:'instant'});
   }
   function finish(skip){
     if(!intro.open)return;
     clearTimeout(finishTimer);
-    const a=hero.getBoundingClientRect();
-    intro.close();
-    sync();
-    if(guide.hidden)return;
-    if(!skip && !reduced.matches){
-      const b=mini.getBoundingClientRect();
-      mini.animate([{transform:'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:800,easing:'cubic-bezier(.45,0,.17,1)'});
-      guide.querySelector('span').animate([{opacity:0,offset:0},{opacity:0,offset:.75},{opacity:1}],1050);
+    hero.getAnimations().forEach(a=>a.cancel());const a=hero.getBoundingClientRect();
+    intro.close(skip?'skip':'land');sync();
+    if(!skip && !reduced.matches && first){
+      const b=first.getBoundingClientRect();
+      const ghost=hero.cloneNode(true);
+      ghost.style.cssText='position:fixed;pointer-events:none;z-index:18;margin:0;left:'+a.x+'px;top:'+a.y+'px;width:'+a.width+'px';
+      document.body.append(ghost);
+      const flight=ghost.animate([{transform:'none'},{transform:'translate('+(b.x+b.width/2-a.x-a.width/2)+'px,'+(b.y+b.height/2-a.y-a.height/2)+'px) scale('+b.width/a.width+')'}],{duration:700,easing:'cubic-bezier(.45,0,.17,1)'});
+      first.parentNode.animate([{opacity:0},{opacity:1}],{delay:650,duration:200,fill:'backwards'});
+      flight.onfinish=()=>ghost.remove();
+      window.addEventListener('scroll',()=>ghost.remove(),{once:true});
     }
-    setTimeout(()=>guide.classList.add('quiet'),6200);
   }
   intro.oncancel=e=>{e.preventDefault();finish(true)};
   document.querySelector('#skip-intro').onclick=()=>finish(true);
-  window.addEventListener('hashchange',()=>{finish(true);sync()});
-  window.addEventListener('scroll',()=>{if(scrollY>90)guide.classList.add('quiet')},{passive:true});
-  guide.onpointerenter=()=>play(mini,2);
-  document.addEventListener('visibilitychange',()=>{if(!intro.open)sync()});
+  new MutationObserver(()=>{if(ready&&!intro.open&&!main.querySelector('.escort'))sync()}).observe(main,{childList:true});
+  window.addEventListener('hashchange',()=>{if(intro.open)finish(true)});
   const img=new Image();
   img.onload=()=>{
+    ready=true;
     if(!home()||reduced.matches||scrollY>30||innerHeight<270||performance.now()>4000){sync();return}
     intro.showModal();
-    play(hero,1,3);
-    finishTimer=setTimeout(()=>finish(false),2460);
+    const peek=document.createElement('div');
+    peek.className='peek';
+    hero.before(peek);
+    hero.style.visibility='hidden';
+    const bounce=()=>{
+      if(!intro.open)return;
+      peek.remove();
+      hero.style.visibility='';
+      play(hero,2);
+      hero.animate([{transform:'translateY(18px) scale(.78)',opacity:0},{transform:'translateY(-12px) scale(1.04)',opacity:1,offset:.42},{transform:'translateY(3px) scale(.98)',offset:.78},{transform:'none'}],{duration:690,easing:'ease-out'});
+      setTimeout(()=>{if(intro.open)play(hero,1,2)},710);
+    };
+    setTimeout(bounce,620);
+    finishTimer=setTimeout(()=>finish(false),2980);
   };
   img.src='assets/nana.webp';
 })();
