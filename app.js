@@ -1,5 +1,5 @@
 const main = document.querySelector('#main');
-const asset = name => 'assets/' + name + '.webp' + (name==='maple-p15' ? '?v=2' : /^(mist|olive|silk|cafe|bloom)-plan/.test(name) ? '?v=cad1' : '');
+const asset = name => 'assets/' + name + '.webp' + (/^(home|suyun|song)-/.test(name) ? '?v=lights3' : name==='maple-p15' ? '?v=2' : /^(mist|olive|silk|cafe|bloom)-plan/.test(name) ? '?v=cad1' : '');
 const number = n => String(n).padStart(2, '0');
 const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间设计', song:'宋式餐厅空间设计'};
 const groups = {
@@ -60,7 +60,41 @@ function renderGroup(id) {
   main.innerHTML = `<a class="back" href="${group.back}">← 返回作品集</a><div class="section-heading">${heading(group.en,group.title)}<p>点击卡片，阅读每一个项目的设计内容。</p></div>` + group.ids.map((id,i) => projectCard(projects.find(p => p.id === id),i)).join('');
 }
 function renderAbout() {
-  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume"><div class="resume-top"><div>${heading('ABOUT ME','屈梦娜')}<p>室内设计 · 平面设计</p></div><img src="${asset('portrait')}" alt="屈梦娜简历照片"></div><div class="resume-columns"><section><h2>教育背景</h2><p class="date">2025—2027 · 预计毕业</p><h3>山西工程科技职业大学</h3><p>环境艺术设计 · 本科在读</p><p class="date">2022—2025</p><h3>山西职业技术学院</h3><p>建筑室内设计 · 专科</p><h2>专业技能</h2><p>AutoCAD 图纸绘制<br>3ds Max / SketchUp 空间建模<br>D5 空间渲染<br>Photoshop 图像处理与版式表达</p></section><section><h2>实践经历</h2><h3>山西太有文化创意有限公司</h3><p class="date">设计师助理 · 实习 1 个月</p><p>参与 CAD 图纸绘制，配合设计师开展设计辅助工作。</p><h2>校园经历</h2><h3>室内设计社团 · 社长</h3><p>参与策划与组织社团活动，带领成员学习专业知识，配合指导老师开展团队协作。</p><h3>班级宣传委员</h3><p>参与班级活动宣传与总结。</p></section></div></section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
+  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume">
+    <div class="resume-top"><div>${heading('ABOUT ME','屈梦娜')}<p>室内设计 · 平面设计</p></div><img src="${asset('portrait')}" alt="屈梦娜简历照片"></div>
+    <div class="resume-columns">
+      <section>
+        <h2>教育背景</h2>
+        <p class="date">2025—2027 · 预计毕业</p><h3>山西工程科技职业大学</h3><p>环境艺术设计 · 本科在读</p>
+        <p class="date">2022—2025</p><h3>山西职业技术学院</h3><p>建筑室内设计 · 专科</p>
+        <h2>专业能力</h2>
+        <h3>空间规划与图纸深化</h3>
+        <p>结合采光、家具尺度和使用需求规划动线与收纳。使用 AutoCAD 绘制平面、立面、天花及铺装图，核对尺寸与立面索引。</p>
+        <h3>建模与效果表现</h3>
+        <p>使用 3ds Max、SketchUp 建模，在 D5 中调整材质、布光和镜头，用 Photoshop 完成效果图后期、展板与海报排版。</p>
+        <p><a class="text-link" href="#project/suyun">素韵 · 别墅设计 ↗</a>　<a class="text-link" href="#project/song">晋味宋坊 · 餐饮设计 ↗</a></p>
+      </section>
+      <section>
+        <h2>实习经历</h2>
+        <p class="date">2025.04—2025.06 · 3 个月</p>
+        <h3>浙江耀华规划建筑设计有限公司大同分公司</h3>
+        <p>参与约 89 ㎡ 的现代简约三居室设计。根据测绘草图绘制家具布置、地面铺装和天花图，结合各房间立面推敲收纳布局。</p>
+        <a class="text-link" href="#project/home">查看雅居 · 现代简约三居室 ↗</a>
+        <p class="date">在校期间实习 · 设计师助理 · 1 个月</p>
+        <h3>山西太有文化创意有限公司</h3>
+        <p>在设计师指导下，用 AutoCAD 绘制室内图纸。</p>
+        <h2>校园经历</h2>
+        <h3>室内设计社团 · 社长</h3>
+        <p>邀请本地设计老师开展室内设计技术讲座，协调讲座安排，组织社员提问交流。</p>
+        <p>组织社员围绕指导老师提供的项目做设计练习，比较不同布局与动线，讨论改进方法。</p>
+      </section>
+    </div>
+    <svg class="elevation" viewBox="0 0 600 80" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <path d="M0 67H600M206 67V9H578V67M210 9V67M240 9V67M270 9V67M210 28H270M210 47H270M476 9V67M514 9V67M476 40H553M553 9V67M558 9V67M563 9V67M568 9V67M573 9V67M495 40V67M533 40V67M371 9V20M301 9V29M316 9V20M443 9V27M284 55H312V57H284ZM298 57V67M289 66H307M393 67V63H332V67M323 54H414V63H323ZM323 54V47H331V54M406 54V47H414V54M331 54V44Q331 40 336 40H401Q406 40 406 44V54M368 40V54M221 28V17H225V28M226 28V13H230V28M252 47V36H256V47M257 47V32H261V47M433 67V55H448V67M440 55L430 37M440 55L448 38M440 55L440 35M206 75H578M204 77L208 73M268 77L272 73M474 77L478 73M576 77L580 73"/>
+      <path d="M346 16H392V34H346ZM346 32L359 23L370 29L382 20L392 27"/>
+      <g fill="currentColor" stroke="none"><circle cx="301" cy="29" r="4"/><circle cx="316" cy="20" r="4"/><circle cx="443" cy="27" r="4"/><rect x="1" y="42" width="18" height="18"/><rect x="24" y="42" width="18" height="18" fill="#72af9e"/><rect x="47" y="42" width="18" height="18" fill="#b59c75"/></g>
+    </svg>
+  </section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
 }
 function groupFor(project) {
   return Object.keys(groups).find(id => groups[id].ids.includes(project.id));
@@ -92,6 +126,7 @@ function renderProject(project) {
       <div>${heading(project.en, displayTitles[project.id] || projectTitle(project))}
         ${displayTitles[project.id] ? '<p class="small">' + project.title + ' · ' + projectTitle(project) + '</p>' :
           projectNames[project.id] ? '<h2>' + project.title + '</h2>' : ''}
+        ${project.internship ? '<p class="small">' + project.internship + '</p>' : ''}
         <p>${project.summary}</p>
         ${project.document ? '<a class="text-link" download href="' + project.document + '">下载全套图纸 · A3 PDF ↗</a>' : ''}
         

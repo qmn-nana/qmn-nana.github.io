@@ -85,10 +85,10 @@ const projects = [
     id: 'song', title: '晋味宋坊', en: 'JINWEI SONGFANG', type: '餐饮空间方案',
     document:'assets/song.pdf', cad:'assets/song-cad.zip', traced:true,
     summary: '以晋地元素和宋式线条组织餐饮空间。入口接待、等候、散座和包间沿主通道展开，花窗与木格栅为卡座留出视线和采光。藤编、浅木色与暖光贯穿用餐区。',
-    note: '项目主图经 AI 辅助美化。',
+    note: '效果图经 AI 辅助调整灯光。',
     albums: [
       album('dining', '大厅散座', [
-        ['song-polished', '大厅与花窗隔断 · 美化版'],
+        ['song-polished', '大厅与花窗隔断'],
         ['song-dining-window', '靠窗散座'],
         ['song-dining-wall', '灯具与桌椅排列'],
         ['song-dining-aisle', '大厅主通道'],
@@ -117,10 +117,6 @@ const projects = [
         ['song-front', '门头正面'],
         ['song-front-oblique', '沿街斜向视角'],
         ['song-front-window', '入口与窗前景观'],
-      ]),
-      album('kitchen', '后厨与备餐', [
-        ['song-kitchen-prep', '后厨操作台'],
-        ['song-kitchen-storage', '后厨设备与备餐台'],
       ]),
       album('plans', '平面布置图', [
         ['song-furniture-plan', '餐厅 CAD 平面布置图'],
@@ -153,12 +149,13 @@ const projects = [
   },
   {
     id: 'home', title: '现代简约 · 雅居', en: 'QUIET LIVING', type: '住宅室内方案',
+    internship:'浙江耀华规划建筑设计有限公司大同分公司 · 实习项目（2025.04—2025.06）',
     document:'assets/home.pdf', cad:'assets/home-cad.zip', traced:true,
-    summary: '约 89 平方米的三室住宅方案。客餐厅连成公共活动区，入户用柜体解决收纳，卧室与厨卫各自独立。浅木饰面、米白布艺和灰色石材从公共区延续到卧室。',
-    note: '项目主图经 AI 辅助美化。',
+    summary: '雅居是一套约 89 平方米的现代简约三居室。客餐厅连成公共活动区，入户用柜体解决收纳，卧室与厨卫各自独立。浅木饰面、米白布艺和灰色石材从公共区延续到卧室。',
+    note: '效果图经 AI 辅助调整灯光。',
     albums: [
       album('living-dining', '客餐厅', [
-        ['home-polished', '客餐厅整体 · 美化版'],
+        ['home-polished', '客餐厅整体'],
         ['home-lounge', '客厅沙发背景墙'],
         ['home-window-view', '客厅向窗视角'],
         ['home-media-wall', '电视墙与阳台柜体'],
@@ -166,7 +163,7 @@ const projects = [
       ]),
       album('entry', '入户与收纳', [
         ['home-entry', '入户与换鞋柜'],
-        ['home-entry-door', '入户门与侧柜'],
+        ['home-entry-door', '玄关挂画与入户门智能锁'],
         ['home-entry-hall', '玄关望向客厅'],
       ]),
       album('bedrooms', '卧室', [
@@ -208,13 +205,13 @@ const projects = [
     ],
   },
   {
-    id: 'suyun', title: '素韵', en: 'SU YUN RESIDENCE', type: '毕业设计 · 住宅方案',
+    id: 'suyun', title: '素韵', en: 'SU YUN RESIDENCE', type: '住宅空间方案',
     document:'assets/suyun.pdf', cad:'assets/suyun-cad.zip', traced:true,
     summary: '别墅包括地下室和地上三层。一层安排待客、茶叙和家庭用餐，二层布置儿童卧室与洗衣收纳，三层组织主卧套间。地下室安排书房、影音和储物。',
-    note: '一层客厅主图经 AI 辅助美化，并补充挂画与木质壁饰。',
+    note: '效果图经 AI 辅助调整灯光，客厅补充了挂画与木质壁饰。',
     albums: [
       album('first-floor', '一层 · 客餐厅、茶室与厨房', [
-        ['suyun-polished', '一层客厅 · 美化版'],
+        ['suyun-polished', '一层客厅'],
         ['suyun-dining', '一层餐厅'],
         ['suyun-tea', '一层茶室'],
         ['suyun-kitchen', '一层厨房'],
