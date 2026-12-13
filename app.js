@@ -3,7 +3,7 @@ const asset = name => 'assets/' + name + '.webp' + (/^(mist|olive|silk|cafe|bloo
 const number = n => String(n).padStart(2, '0');
 const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间设计', song:'宋式餐厅空间设计'};
 const groups = {
-  residential: {title:'居住空间设计', en:'Residential Design', ids:['mist','olive','home','suyun'], back:'#top'},
+  residential: {title:'居住空间设计', en:'Residential Design', ids:['maple','mist','olive','home','suyun'], back:'#top'},
   commercial: {title:'商业空间设计', en:'Commercial Design', ids:['han','cafe','bloom','song'], back:'#top'},
   posters: {title:'海报设计', en:'Poster Design', ids:['manor','jasmine','eaves','feast','field'], back:'#top'},
   graphic: {title:'平面设计', en:'Graphic Design', ids:['manor','graphic','field'], back:'#contents'},
@@ -33,7 +33,7 @@ function contentsCard() {
 }
 function chapterCard(group, imageName, index, reverse = false) {
   const data = groups[group];
-  return `<a class="sheet chapter ${reverse ? 'reverse' : ''}" href="#${group}"><div class="chapter-copy"><p class="eyebrow">PROJECT ${index}</p><h2>${data.title}</h2><p class="script">${data.en}</p><p class="small">${group === 'residential' ? '雾屿两居室 / 栖青一居室 / 木晞 / 织月' : '汉服店 / 咖啡馆 / 花艺店 / 宋式餐厅'}</p><span class="page-action">打开项目分类 ↗</span></div><img src="${asset(imageName)}" alt="${data.title}作品预览" loading="lazy"></a>`;
+  return `<a class="sheet chapter ${reverse ? 'reverse' : ''}" href="#${group}"><div class="chapter-copy"><p class="eyebrow">PROJECT ${index}</p><h2>${data.title}</h2><p class="script">${data.en}</p><p class="small">${group === 'residential' ? '枫庭 / 雾屿两居室 / 栖青一居室 / 木晞 / 织月' : '汉服店 / 咖啡馆 / 花艺店 / 宋式餐厅'}</p><span class="page-action">打开项目分类 ↗</span></div><img src="${asset(imageName)}" alt="${data.title}作品预览" loading="lazy"></a>`;
 }
 const displayTitles = { song:'晋味宋坊 · 宋式餐厅',
   home: '木晞 · 小型住宅',
@@ -53,7 +53,7 @@ function posterChapter() {
   </a>`;
 }
 function renderHome() {
-  main.innerHTML = cover() + aboutCard() + contentsCard() + chapterCard('residential','mist0','ONE') + chapterCard('commercial','silk0','TWO',true) + posterChapter() + cover(true);
+  main.innerHTML = cover() + aboutCard() + contentsCard() + chapterCard('residential','maple8','ONE') + chapterCard('commercial','silk0','TWO',true) + posterChapter() + cover(true);
 }
 function renderGroup(id) {
   const group = groups[id];
@@ -95,7 +95,7 @@ function renderProject(project) {
         <p>${project.summary}</p>
         ${project.document ? '<a class="text-link" download href="' + project.document + '">下载全套图纸 · A3 PDF ↗</a>' : ''}
         
-        ${project.cad ? '<p><a class="text-link" download href="' + project.cad + '">下载 CAD 平面布置图 · DXF ↗</a></p>' : ''}
+        ${project.cad ? '<p><a class="text-link" download href="' + project.cad + '">下载 CAD 平面布置图 · DXF' + (project.cad.endsWith('.zip') ? '（ZIP）' : '') + ' ↗</a></p>' : ''}
         ${project.note ? '<p class="small">' + project.note + '</p>' : ''}
       </div>
       ${photoButton(currentImages[0], 0)}

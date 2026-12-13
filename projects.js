@@ -18,7 +18,23 @@ const villaElevations = [
   '三层主卧', '三层卫生间'
 ].map((room, index) => ['suyun-drawing-' + (41 + index), room + '立面图']);
 
+const maplePlans = (id,level,start) => album(id,level+' · 平面套图',
+ ['墙体与门窗定位','家具平面布置','地面铺装','天花布置','灯位布置','插座与湿区预留'].map((label,i)=>['maple-p'+(start+i),level+' · '+label]),'contain');
 const projects = [
+  {
+    id:'maple',title:'枫庭 · 三层庭院别墅',en:'MAPLE COURT',type:'暖现代住宅概念方案',
+    summary:'从北庭石径入户，穿过门厅，南院的红枫在客厅与餐桌之间展开。二层书房夹在两间卧室之间，朝向树冠。东侧下沉竹院把自然光引到地下休闲厅，影音室和健身房留在更安静的内侧。',
+    note:'地上两层、地下一层。设想用地 22 × 24 米，每层外轮廓 14 × 11 米，三层合计约 462 ㎡。图纸仅供概念交流，尺寸与标高为设计假设。',
+    document:'assets/maple.pdf',cad:'assets/maple-cad.zip',
+    albums:[
+      album('garden','庭院与建筑',[['maple8','后院 · 红枫与客餐厅'],['maple9','北庭 · 入户石径'],['maple10','南庭 · 廊架餐台'],['maple11','东侧 · 下沉竹院']]),
+      album('site','庭院总平面',[['maple-p0','一层家具与全院布置'],['maple-p1','庭院铺装与种植']],'contain'),
+      album('ground','一层 · 起居与会客',[['maple0','客厅'],['maple1','餐厅'],['maple2','岛台厨房'],['maple3','客卧']]),
+      album('upper','二层 · 休憩与阅读',[['maple4','主卧'],['maple5','浴室'],['maple6','书房'],['maple7','次卧']]),
+      album('lower','地下室 · 休闲与运动',[['maple12','临院休闲厅'],['maple13','影音室'],['maple14','健身房'],['maple15','吧台']]),
+      maplePlans('ground-plans','一层',8),maplePlans('upper-plans','二层',14),maplePlans('lower-plans','地下室',2)
+    ]
+  },
   {
     id: 'mist', title: '雾屿 · 72㎡两居室', en: 'WU YU', type: '住宅概念方案',
     summary: '客厅与主卧朝南，次卧把书桌安排在北窗下。餐桌连接玄关与 U 形厨房，收纳沿墙展开。雾白柜体、浅灰石材与深色悬浮电视柜形成层次，灯光以磁吸轨道与暗藏灯带为主。',
