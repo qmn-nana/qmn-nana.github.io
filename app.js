@@ -60,40 +60,78 @@ function renderGroup(id) {
   main.innerHTML = `<a class="back" href="${group.back}">← 返回作品集</a><div class="section-heading">${heading(group.en,group.title)}<p>点击卡片，阅读每一个项目的设计内容。</p></div>` + group.ids.map((id,i) => projectCard(projects.find(p => p.id === id),i)).join('');
 }
 function renderAbout() {
-  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume">
-    <div class="resume-top"><div>${heading('ABOUT ME','屈梦娜')}<p>室内设计 · 平面设计</p></div><img src="${asset('portrait')}" alt="屈梦娜简历照片"></div>
-    <div class="resume-columns">
-      <section>
-        <h2>教育背景</h2>
-        <p class="date">2025—2027 · 预计毕业</p><h3>山西工程科技职业大学</h3><p>环境艺术设计 · 本科在读</p>
-        <p class="date">2022—2025</p><h3>山西职业技术学院</h3><p>建筑室内设计 · 专科</p>
-        <h2>专业能力</h2>
-        <h3>空间规划与图纸深化</h3>
-        <p>结合采光、家具尺度和使用需求规划动线与收纳。使用 AutoCAD 绘制平面、立面、天花及铺装图，核对尺寸与立面索引。</p>
-        <h3>建模与效果表现</h3>
-        <p>使用 3ds Max、SketchUp 建模，在 D5 中调整材质、布光和镜头，用 Photoshop 完成效果图后期、展板与海报排版。</p>
-        <p><a class="text-link" href="#project/suyun">素韵 · 别墅设计 ↗</a>　<a class="text-link" href="#project/song">晋味宋坊 · 餐饮设计 ↗</a></p>
-      </section>
-      <section>
+  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume" aria-label="屈梦娜的求职简历">
+    <div class="cv-main">
+      <header class="cv-intro">
+        <h1 lang="en" aria-label="个人简历">RESUME</h1>
+        <div class="cv-info">
+          <span>室内设计 · 平面设计</span>
+          <a href="#top">作品集　qmn-nana.github.io ↗</a>
+        </div>
+        <div class="cv-tags"><b>核心标签</b><span>空间规划</span><span>图纸深化</span><span>三维表现</span><span>视觉传达</span></div>
+      </header>
+      <section class="cv-section">
         <h2>实习经历</h2>
-        <p class="date">2025.04—2025.06 · 3 个月</p>
-        <h3>浙江耀华规划建筑设计有限公司大同分公司</h3>
-        <p>参与约 89 ㎡ 的现代简约三居室设计。根据测绘草图绘制家具布置、地面铺装和天花图，结合各房间立面推敲收纳布局。</p>
-        <a class="text-link" href="#project/home">查看雅居 · 现代简约三居室 ↗</a>
-        <p class="date">在校期间实习 · 设计师助理 · 1 个月</p>
-        <h3>山西太有文化创意有限公司</h3>
-        <p>在设计师指导下，用 AutoCAD 绘制室内图纸。</p>
-        <h2>校园经历</h2>
-        <h3>室内设计社团 · 社长</h3>
-        <p>邀请本地设计老师开展室内设计技术讲座，协调讲座安排，组织社员提问交流。</p>
-        <p>组织社员围绕指导老师提供的项目做设计练习，比较不同布局与动线，讨论改进方法。</p>
+        <h3><span>山西太有文化创意有限公司<span class="cv-role">设计师助理</span></span><small>在校期间实习 · 1 个月</small></h3>
+        <ul>
+          <li>在设计师指导下，使用 AutoCAD 绘制室内设计图纸。</li>
+        </ul>
+        <h3><span>浙江耀华规划建筑设计有限公司<wbr>大同分公司</span><small>2025.04 — 2025.06 · 3 个月</small></h3>
+        <ul>
+          <li>参与「<a href="#project/home">雅居</a>」约 89 ㎡ 现代简约三居室设计，<br class="cv-break">连通客餐厅，在玄关设置换鞋凳与收纳柜。</li>
+          <li>根据测绘草图绘制家具布置、地面铺装和天花图，<br class="cv-break">结合客餐厅、卧室及厨房立面推敲收纳布局。</li>
+        </ul>
       </section>
+      <section class="cv-section">
+        <h2>代表项目</h2>
+        <h3><a href="#project/suyun">素韵<span class="cv-role">别墅室内设计</span> ↗</a><small>54 张图纸</small></h3>
+        <ul>
+          <li>规划四层住宅，地下室设影音室与书房，一层安排会客与用餐，<br class="cv-break">二、三层布置卧室及家务区。</li>
+          <li>绘制墙体定位、家具布置、顶面、铺装及强弱电图，<br class="cv-break">用立面索引关联 18&nbsp;张室内立面图。</li>
+        </ul>
+        <h3><a href="#project/song">晋味宋坊<span class="cv-role">宋式餐饮空间</span> ↗</a><small>商业空间 · 11 张图纸</small></h3>
+        <ul>
+          <li>沿主通道布置接待、等候、散座与包间，<br class="cv-break">用花窗和木格栅分隔卡座，保留相邻区域的采光。</li>
+          <li>通过功能分区图和流线图说明顾客从进店到落座的路径，<br class="cv-break">绘制门头、就餐区及包间立面图。</li>
+        </ul>
+      </section>
+      <div class="cv-study">
+        <section>
+          <h2>教育背景</h2>
+          <h3>山西工程科技职业大学</h3>
+          <p>环境艺术设计 · 本科在读<br>2025 — 2027（预计）</p>
+          <h3>山西职业技术学院</h3>
+          <p>建筑室内设计 · 专科<br>2022 — 2025</p>
+        </section>
+        <section><h2>专业证书</h2><h3>三级室内装饰设计师</h3></section>
+      </div>
     </div>
-    <svg class="elevation" viewBox="0 0 600 80" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M0 67H600M206 67V9H578V67M210 9V67M240 9V67M270 9V67M210 28H270M210 47H270M476 9V67M514 9V67M476 40H553M553 9V67M558 9V67M563 9V67M568 9V67M573 9V67M495 40V67M533 40V67M371 9V20M301 9V29M316 9V20M443 9V27M284 55H312V57H284ZM298 57V67M289 66H307M393 67V63H332V67M323 54H414V63H323ZM323 54V47H331V54M406 54V47H414V54M331 54V44Q331 40 336 40H401Q406 40 406 44V54M368 40V54M221 28V17H225V28M226 28V13H230V28M252 47V36H256V47M257 47V32H261V47M433 67V55H448V67M440 55L430 37M440 55L448 38M440 55L440 35M206 75H578M204 77L208 73M268 77L272 73M474 77L478 73M576 77L580 73"/>
-      <path d="M346 16H392V34H346ZM346 32L359 23L370 29L382 20L392 27"/>
-      <g fill="currentColor" stroke="none"><circle cx="301" cy="29" r="4"/><circle cx="316" cy="20" r="4"/><circle cx="443" cy="27" r="4"/><rect x="1" y="42" width="18" height="18"/><rect x="24" y="42" width="18" height="18" fill="#72af9e"/><rect x="47" y="42" width="18" height="18" fill="#b59c75"/></g>
-    </svg>
+    <div class="cv-rail">
+      <div class="cv-id">
+        <div><strong>屈梦娜</strong><p>求职意向<span>　/　</span><b>室内设计师助理</b></p></div>
+        <img src="${asset('portrait')}" alt="屈梦娜简历照片">
+      </div>
+      <div class="cv-side">
+        <section class="cv-campus">
+          <h2>校园经历</h2>
+          <h3>室内设计社团　|　社长</h3>
+          <p><b>技术讲座</b>　社团指导老师邀请本地设计老师开展技术讲座，我负责协调讲座安排，组织社员提问交流。</p>
+          <p><b>项目研讨</b>　组织社员为指导老师提供的项目设计方案，比较不同布局与动线，讨论改进方法。</p>
+        </section>
+        <section class="cv-skills">
+          <h2>专业能力</h2>
+          <h3>空间规划</h3>
+          <p>结合户型、采光和使用需求划分功能区，推敲家具尺度、收纳位置与通行动线。</p>
+          <h3>图纸深化</h3>
+          <p>使用 AutoCAD 绘制平面、立面、天花及铺装图，核对尺寸标注与立面索引。</p>
+          <h3>三维表现</h3>
+          <p>使用 3ds Max、SketchUp 建模，在 D5 中调整材质、灯光和镜头，渲染室内效果图。</p>
+          <h3>视觉传达</h3>
+          <p>使用 Photoshop 处理效果图，编排项目展板、建筑考察图文与商业海报。</p>
+        </section>
+        <a class="resume-qr" href="#contents"><img src="assets/portfolio-qr.png" alt="作品集二维码" loading="lazy"><span>扫码查看作品集 ↗</span></a>
+      </div>
+    </div>
   </section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
 }
 function groupFor(project) {
