@@ -20,6 +20,52 @@ const villaElevations = [
 
 const projects = [
   {
+    id: 'mist', title: '雾屿 · 72㎡两居室', en: 'WU YU', type: '住宅概念方案',
+    summary: '客厅与主卧朝南，次卧把书桌安排在北窗下。餐桌连接玄关与 U 形厨房，收纳沿墙展开。雾白柜体、浅灰石材与深色悬浮电视柜形成层次，灯光以磁吸轨道与暗藏灯带为主。',
+    note: '参考 TinyFloorPlan 的 9 × 8 米外轮廓重新布局。面积含墙体。AI 辅助设计及效果表现，图纸供方案交流，施工前需实测及专业复核。',
+    document: 'assets/mist.pdf',
+    albums: [
+      album('views', '空间效果图', [
+        ['mist0', '客厅 · 无主灯与悬浮电视柜'], ['mist1', '餐厅 · 一体式餐边柜'],
+        ['mist2', '厨房 · U 形操作台'], ['mist3', '主卧 · 软包床头'],
+        ['mist4', '次卧 · 窗下书桌'], ['mist5', '卫浴 · 玻璃淋浴隔断']
+      ]),
+      album('plans', '平面套图', [
+        ['mist-plan1', '基准户型与门窗'], ['mist-plan2', '家具平面布置'],
+        ['mist-plan3', '地面铺装'], ['mist-plan4', '天花布置'],
+        ['mist-plan5', '灯具与控制分区'], ['mist-plan6', '插座与设备定位'],
+        ['mist-plan7', '给排水点位']
+      ], 'contain')
+    ]
+  },
+  {
+    id: 'olive', title: '栖青 · 48㎡一居室', en: 'QI QING', type: '住宅概念方案',
+    summary: '把南面两扇大窗分别留给起居和睡眠。北侧沿窗布置 L 形电厨，圆桌靠近备餐区。浅橡木地面连接卧室和客厅，橄榄绿从厨房墙砖延续到卧室织物。',
+    note: '参考 TinyFloorPlan 的 8 × 6 米外轮廓重新布局。面积含墙体。AI 辅助设计及效果表现，图纸供方案交流，施工前需实测及专业复核。',
+    document: 'assets/olive.pdf',
+    albums: [
+      album('views', '空间效果图', [
+        ['olive0', '客厅 · 南窗与休闲区'], ['olive1', '餐厨 · 圆桌与窗下水槽'],
+        ['olive2', '卧室 · 床头与通顶衣柜'], ['olive3', '卫浴 · 洗漱与淋浴区']
+      ]),
+      album('plans', '平面套图', [
+        ['olive-plan1', '基准户型与门窗'], ['olive-plan2', '家具平面布置'],
+        ['olive-plan3', '地面铺装'], ['olive-plan4', '天花布置'],
+        ['olive-plan5', '灯具与控制分区'], ['olive-plan6', '插座与设备定位'],
+        ['olive-plan7', '给排水点位']
+      ], 'contain')
+    ]
+  },
+  {
+    id: 'manor', title: '序幕庄园 · 系列海报', en: 'PROLOGUE MANOR', type: 'Photoshop · A3 宣传海报',
+    summary: '一封蜡封信引出庄园故事。第二张用三扇拱门并列三条剧情线，第三张以暖褐色线描展开花房与庭院。',
+    albums: [
+      album('posters', '系列海报', [
+        ['manor0', '序幕庄园 · 沉浸式剧本杀'], ['manor1', '今夜，你推开哪扇门？'], ['manor2', '序幕庄园 · 蔷薇花房']
+      ], 'contain')
+    ]
+  },
+  {
     id: 'song', title: '晋味宋坊', en: 'JINWEI SONGFANG', type: '餐饮空间方案',
     summary: '以晋地元素和宋式线条组织餐饮空间。入口接待、等候、散座和包间沿主通道展开，花窗与木格栅为卡座留出视线和采光。藤编、浅木色与暖光贯穿用餐区。',
     note: '项目主图经 AI 辅助美化。',
