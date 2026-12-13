@@ -235,48 +235,34 @@ const projects = [
         ...villaSheets(37, '立面索引图'),
         ...villaElevations,
       ], 'contain'),
-      album('presentation-board', '毕业设计展板', [['suyun-board', '素韵毕业设计展板全幅']], 'contain'),
     ],
   },
   {
-    id: 'han', title: '汉服专卖店', en: 'HANFU BOUTIQUE', type: '零售空间方案',
-    summary: '以中心展台串联沿窗、沿墙的汉服陈列。店内安排饰品、试衣与定制区，浅色墙面衬托服装的色彩，木饰面和格栅勾画陈列层次。',
-    note: '项目主图经 AI 辅助美化。',
+    id: 'han', title: '云裳 · 汉服店', en: 'YUN SHANG', type: '商业空间概念方案',
+    summary: '沿两侧衣架选衣，在中央长案比对绣样与配饰。后场以帘幕围合试衣间，格栅后的圆镜梳妆台提供柔和补光。深色木作衬托浅色衣料，灯箱上的花枝与橱窗呼应。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', document: 'assets/silk.pdf',
     albums: [
-      album('display', '展厅与服装陈列', [
-        ['han-polished', '中岛与沿窗陈列 · 美化版'],
-        ['han-window', '沿窗通道与陈列'],
-        ['han-display', '圆形服装展台'],
-        ['han-detail', '墙面陈列'],
-        ['han-display-cabinets', '壁龛陈列柜'],
-        ['han-display-wall-hangings', '服装与墙饰'],
-        ['han-display-counter', '展区与梳妆台'],
-        ['han-display-between', '展区内侧视角'],
-        ['han-display-racks', '挂衣区与木格栅'],
-      ]),
-      album('fitting', '试衣与定制', [
-        ['han-fitting-bench', '定制间操作台'],
-        ['han-fitting-counter', '靠窗定制工作台'],
-        ['han-fitting-neutral', '试衣镜与长凳 · 中性光'],
-        ['han-fitting-warm', '试衣镜与长凳 · 暖光'],
-      ]),
-      album('facade', '门头日景与夜景', [
-        ['han-front-day-a', '门头日景一'],
-        ['han-front-day-b', '门头日景二'],
-        ['han-front-night-a', '门头夜景一'],
-        ['han-front-night-b', '门头夜景二'],
-      ]),
-      album('plans', '平面布置图', [
-        ['han-furniture-plan', '店铺 CAD 平面布置图'],
-        ['han-hand-plan', '手绘平面分区方案'],
-      ], 'contain'),
-      album('finishes', '地面与天花', [
-        ['han-paving-plan', '地面铺装图'],
-        ['han-ceiling-plan', '天花布置图'],
-      ], 'contain'),
-      album('elevation', '门头立面图', [['han-front-drawing', '门头立面图']], 'contain'),
-      album('axonometric', '整体空间轴测', [['han-axon', '店铺空间俯视轴测']], 'contain'),
-    ],
+      album('views','空间效果图',[["silk0", "衣廊与绣样长案"], ["silk2", "试衣间与全身镜"], ["silk3", "格栅梳妆台"]]),
+      album('facade','门头设计',[['silk1','沿街门头与橱窗'],['silk-plan8','门头立面示意']],'contain'),
+      album('plans','平面套图',['原始空间','平面布置','功能分区','顾客动线','地面铺装','天花布置','灯位布置'].map((t,i)=>['silk-plan'+(i+1),t+'图']),'contain')
+    ]
+  },
+  {
+    id: 'cafe', title: '余烬 · 咖啡馆', en: 'EMBER COFFEE', type: '商业空间概念方案',
+    summary: '沿窗长椅延伸到点单区。弧形不锈钢吧台把菜单、收银终端和甜点柜排在同一视线内，右侧留给等候与取餐。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', document: 'assets/cafe.pdf',
+    albums: [
+      album('views','空间效果图',[["cafe0", "吧台与客席"], ["cafe2", "临窗长椅"], ["cafe3", "菜单与收银台"]]),
+      album('facade','门头设计',[['cafe1','沿街门头与橱窗'],['cafe-plan8','门头立面示意']],'contain'),
+      album('plans','平面套图',['原始空间','平面布置','功能分区','顾客动线','地面铺装','天花布置','灯位布置'].map((t,i)=>['cafe-plan'+(i+1),t+'图']),'contain')
+    ]
+  },
+  {
+    id: 'bloom', title: '雾花 · 花艺店', en: 'MIST BLOOM', type: '商业空间概念方案',
+    summary: '橱窗透出中央花岛，顾客沿两侧挑选花材，再到后方工作台配花、修剪与包装。灰绿柜体与浅色石材让花色成为焦点。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', document: 'assets/bloom.pdf',
+    albums: [
+      album('views','空间效果图',[["bloom0", "中央花岛"], ["bloom2", "包花工作台"]]),
+      album('facade','门头设计',[['bloom1','沿街门头与橱窗'],['bloom-plan8','门头立面示意']],'contain'),
+      album('plans','平面套图',['原始空间','平面布置','功能分区','顾客动线','地面铺装','天花布置','灯位布置'].map((t,i)=>['bloom-plan'+(i+1),t+'图']),'contain')
+    ]
   },
   {
     id: 'mirror', title: '镜隙仙境', en: 'THROUGH THE LOOKING GLASS', type: '合作毕业设计 · 方案深化',
