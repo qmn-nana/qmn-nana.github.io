@@ -24,8 +24,8 @@ const projects = [
   {
     id:'maple',title:'枫庭 · 三层庭院别墅',en:'MAPLE COURT',type:'暖现代住宅概念方案',
     summary:'从北庭石径入户，穿过门厅，南院的红枫在客厅与餐桌之间展开。二层书房夹在两间卧室之间，朝向树冠。东侧下沉竹院把自然光引到地下休闲厅，影音室和健身房留在更安静的内侧。',
-    note:'地上两层、地下一层。设想用地 22 × 24 米，每层外轮廓 14 × 11 米，三层合计约 462 ㎡。图纸仅供概念交流，尺寸与标高为设计假设。',
-    document:'assets/maple.pdf',cad:'assets/maple-cad.zip',
+    note:'地上两层、地下一层。用地 22 × 24 米，每层外轮廓 14 × 11 米，三层合计约 462 ㎡。图纸仅供概念交流，尺寸与标高以现场复核为准。',
+    document:'assets/maple.pdf?v=2',cad:'assets/maple-cad.zip?v=2',
     albums:[
       album('garden','庭院与建筑',[['maple8','后院 · 红枫与客餐厅'],['maple9','北庭 · 入户石径'],['maple10','南庭 · 廊架餐台'],['maple11','东侧 · 下沉竹院']]),
       album('site','庭院总平面',[['maple-p0','一层家具与全院布置'],['maple-p1','庭院铺装与种植']],'contain'),
@@ -39,7 +39,7 @@ const projects = [
     id: 'mist', title: '雾屿 · 72㎡两居室', en: 'WU YU', type: '住宅概念方案',
     summary: '客厅与主卧朝南，次卧把书桌安排在北窗下。餐桌连接玄关与 U 形厨房，收纳沿墙展开。雾白柜体、浅灰石材与深色悬浮电视柜形成层次，灯光以磁吸轨道与暗藏灯带为主。',
     note: '参考 TinyFloorPlan 的 9 × 8 米外轮廓重新布局。面积含墙体。图纸供方案交流，施工前需实测及专业复核。',
-    cad: 'assets/mist.dxf', document: 'assets/mist.pdf?v=cad1',
+    cad: 'assets/mist-cad.zip', document: 'assets/mist.pdf?v=cad1',
     albums: [
       album('views', '空间效果图', [
         ['mist0', '客厅 · 无主灯与悬浮电视柜'], ['mist1', '餐厅 · 一体式餐边柜'],
@@ -58,7 +58,7 @@ const projects = [
     id: 'olive', title: '栖青 · 48㎡一居室', en: 'QI QING', type: '住宅概念方案',
     summary: '把南面两扇大窗分别留给起居和睡眠。北侧沿窗布置 L 形电厨，圆桌靠近备餐区。浅橡木地面连接卧室和客厅，橄榄绿从厨房墙砖延续到卧室织物。',
     note: '参考 TinyFloorPlan 的 8 × 6 米外轮廓重新布局。面积含墙体。图纸供方案交流，施工前需实测及专业复核。',
-    cad: 'assets/olive.dxf', document: 'assets/olive.pdf?v=cad1',
+    cad: 'assets/olive-cad.zip', document: 'assets/olive.pdf?v=cad1',
     albums: [
       album('views', '空间效果图', [
         ['olive0', '客厅 · 南窗与休闲区'], ['olive1', '餐厨 · 圆桌与窗下水槽'],
@@ -83,6 +83,7 @@ const projects = [
   },
   {
     id: 'song', title: '晋味宋坊', en: 'JINWEI SONGFANG', type: '餐饮空间方案',
+    document:'assets/song.pdf', cad:'assets/song-cad.zip', traced:true,
     summary: '以晋地元素和宋式线条组织餐饮空间。入口接待、等候、散座和包间沿主通道展开，花窗与木格栅为卡座留出视线和采光。藤编、浅木色与暖光贯穿用餐区。',
     note: '项目主图经 AI 辅助美化。',
     albums: [
@@ -152,6 +153,7 @@ const projects = [
   },
   {
     id: 'home', title: '现代简约 · 雅居', en: 'QUIET LIVING', type: '住宅室内方案',
+    document:'assets/home.pdf', cad:'assets/home-cad.zip', traced:true,
     summary: '约 89 平方米的三室住宅方案。客餐厅连成公共活动区，入户用柜体解决收纳，卧室与厨卫各自独立。浅木饰面、米白布艺和灰色石材从公共区延续到卧室。',
     note: '项目主图经 AI 辅助美化。',
     albums: [
@@ -207,6 +209,7 @@ const projects = [
   },
   {
     id: 'suyun', title: '素韵', en: 'SU YUN RESIDENCE', type: '毕业设计 · 住宅方案',
+    document:'assets/suyun.pdf', cad:'assets/suyun-cad.zip', traced:true,
     summary: '别墅包括地下室和地上三层。一层安排待客、茶叙和家庭用餐，二层布置儿童卧室与洗衣收纳，三层组织主卧套间。地下室安排书房、影音和储物。',
     note: '一层客厅主图经 AI 辅助美化，并补充挂画与木质壁饰。',
     albums: [
@@ -255,7 +258,7 @@ const projects = [
   },
   {
     id: 'han', title: '云裳 · 汉服店', en: 'YUN SHANG', type: '商业空间概念方案',
-    summary: '沿两侧衣架选衣，在中央长案比对绣样与配饰。后场以帘幕围合试衣间，格栅后的圆镜梳妆台提供柔和补光。深色木作衬托浅色衣料，灯箱上的花枝与橱窗呼应。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/silk.dxf', document: 'assets/silk.pdf?v=cad1',
+    summary: '沿两侧衣架选衣，在中央长案比对绣样与配饰。后场以帘幕围合试衣间，格栅后的圆镜梳妆台提供柔和补光。深色木作衬托浅色衣料，灯箱上的花枝与橱窗呼应。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/silk-cad.zip', document: 'assets/silk.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["silk0", "衣廊与绣样长案"], ["silk2", "试衣间与全身镜"], ["silk3", "格栅梳妆台"]]),
       album('facade','门头设计',[['silk1','沿街门头与橱窗'],['silk-plan8','门头立面示意']],'contain'),
@@ -264,7 +267,7 @@ const projects = [
   },
   {
     id: 'cafe', title: '余烬 · 咖啡馆', en: 'EMBER COFFEE', type: '商业空间概念方案',
-    summary: '沿窗长椅延伸到点单区。弧形不锈钢吧台把菜单、收银终端和甜点柜排在同一视线内，右侧留给等候与取餐。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/cafe.dxf', document: 'assets/cafe.pdf?v=cad1',
+    summary: '沿窗长椅延伸到点单区。弧形不锈钢吧台把菜单、收银终端和甜点柜排在同一视线内，右侧留给等候与取餐。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/cafe-cad.zip', document: 'assets/cafe.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["cafe0", "吧台与客席"], ["cafe2", "临窗长椅"], ["cafe3", "菜单与收银台"]]),
       album('facade','门头设计',[['cafe1','沿街门头与橱窗'],['cafe-plan8','门头立面示意']],'contain'),
@@ -273,7 +276,7 @@ const projects = [
   },
   {
     id: 'bloom', title: '雾花 · 花艺店', en: 'MIST BLOOM', type: '商业空间概念方案',
-    summary: '橱窗透出中央花岛，顾客沿两侧挑选花材，再到后方工作台配花、修剪与包装。灰绿柜体与浅色石材让花色成为焦点。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/bloom.dxf', document: 'assets/bloom.pdf?v=cad1',
+    summary: '橱窗透出中央花岛，顾客沿两侧挑选花材，再到后方工作台配花、修剪与包装。灰绿柜体与浅色石材让花色成为焦点。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/bloom-cad.zip', document: 'assets/bloom.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["bloom0", "中央花岛"], ["bloom2", "包花工作台"]]),
       album('facade','门头设计',[['bloom1','沿街门头与橱窗'],['bloom-plan8','门头立面示意']],'contain'),
