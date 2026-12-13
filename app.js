@@ -84,12 +84,12 @@ function renderAbout() {
       </section>
       <section class="cv-section">
         <h2>代表项目</h2>
-        <h3><a href="#project/suyun">素韵<span class="cv-role">别墅室内设计</span> ↗</a><small>54 张图纸</small></h3>
+        <h3><a href="#project/suyun">素韵<span class="cv-role">别墅室内设计</span> ↗</a></h3>
         <ul>
           <li>规划四层住宅，地下室设影音室与书房，一层安排会客与用餐，<br class="cv-break">二、三层布置卧室及家务区。</li>
-          <li>绘制墙体定位、家具布置、顶面、铺装及强弱电图，<br class="cv-break">用立面索引关联 18&nbsp;张室内立面图。</li>
+          <li>绘制墙体定位、家具布置、顶面、铺装及强弱电图，<br class="cv-break">用立面索引关联室内立面图。</li>
         </ul>
-        <h3><a href="#project/song">晋味宋坊<span class="cv-role">宋式餐饮空间</span> ↗</a><small>商业空间 · 11 张图纸</small></h3>
+        <h3><a href="#project/song">晋味宋坊<span class="cv-role">宋式餐饮空间</span> ↗</a><small>商业空间</small></h3>
         <ul>
           <li>沿主通道布置接待、等候、散座与包间，<br class="cv-break">用花窗和木格栅分隔卡座，保留相邻区域的采光。</li>
           <li>通过功能分区图和流线图说明顾客从进店到落座的路径，<br class="cv-break">绘制门头、就餐区及包间立面图。</li>
