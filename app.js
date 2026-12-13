@@ -127,7 +127,7 @@ const navigation = document.querySelector('.site-header nav');
 const mainLinks = navigation.innerHTML;
 function renderNavigation(page, project) {
   const group = project ? groupFor(project) : page === 'interior' ? 'residential' : page;
-  const scoped = group === 'residential' || group === 'commercial';
+  const scoped = ['residential', 'commercial', 'posters'].includes(group);
   navigation.classList.toggle('project-links', scoped);
   navigation.setAttribute('aria-label', scoped ? groups[group].title + '项目' : '主导航');
   if (!scoped) {
