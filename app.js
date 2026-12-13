@@ -5,7 +5,7 @@ const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间
 const groups = {
   residential: {title:'居住空间设计', en:'Residential Design', ids:['mist','olive','home','suyun'], back:'#top'},
   commercial: {title:'商业空间设计', en:'Commercial Design', ids:['han','cafe','bloom','song'], back:'#top'},
-  posters: {title:'海报设计', en:'Poster Design', ids:['manor','field'], back:'#top'},
+  posters: {title:'海报设计', en:'Poster Design', ids:['manor','jasmine','eaves','feast','field'], back:'#top'},
   graphic: {title:'平面设计', en:'Graphic Design', ids:['manor','graphic','field'], back:'#contents'},
   research: {title:'空间研究与图纸', en:'Studies & Drawings', ids:['mirror','heal','drawing'], back:'#contents'}
 };
@@ -42,12 +42,12 @@ const displayTitles = { song:'晋味宋坊 · 宋式餐厅',
 
 function projectCard(project, index) {
   const [name, label] = project.albums[0].images[0];
-  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${displayTitles[project.id] || projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
+  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${displayTitles[project.id] || projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img class="${groupFor(project) === 'posters' ? 'board-preview' : ''}" src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
 }
 function posterChapter() {
   return `<a class="sheet chapter reverse" href="#posters">
     <div class="chapter-copy"><p class="eyebrow">POSTER SERIES</p><h2>海报设计</h2>
-    <p class="script">Poster Design</p><p class="small">序幕庄园 / 艺术设计考察展板</p>
+    <p class="script">Poster Design</p><p class="small">系列海报 / 茶饮 / 展览 / 餐饮 / 考察展板</p>
     <span class="page-action">查看作品 ↗</span></div>
     <img class="board-preview" src="${asset('manor0')}" alt="序幕庄园系列主海报" loading="lazy">
   </a>`;
@@ -149,7 +149,7 @@ function renderRoute() {
   const collection = project && project.albums.find(item => item.id === albumId);
   if (viewer.open) viewer.close();
   currentImages = [];
-  if (project && project.id === 'field') {
+  if (project && groupFor(project) === 'posters' && project.albums.length === 1 && project.albums[0].images.length === 1) {
     currentImages = project.albums[0].images;
     main.innerHTML = `<a class="back" href="#posters">← 返回海报设计</a>
       <section class="sheet full-board"><h1>${project.title}</h1>${photoButton(currentImages[0], 0)}</section>`;

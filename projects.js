@@ -309,6 +309,18 @@ const projects = [
     ],
   },
   {
+    id: 'jasmine', title: '伯牙绝弦', en: 'CHAGEE', type: '霸王茶姬 · 茉莉雪芽',
+    albums: [album('poster','伯牙绝弦',[['jasmine','霸王茶姬 · 茉莉雪芽 · 伯牙绝弦']],'contain')]
+  },
+  {
+    id: 'eaves', title: '檐下', en: 'UNDER THE EAVES', type: '山西古建筑摄影展',
+    albums: [album('poster','檐下',[['eaves','山西古建筑摄影展 · 檐下']],'contain')]
+  },
+  {
+    id: 'feast', title: '晋味家宴', en: 'JINWEI FAMILY FEAST', type: '晋味宋坊 · 餐饮海报',
+    albums: [album('poster','晋味家宴',[['feast','晋味宋坊 · 餐饮海报 · 晋味家宴']],'contain')]
+  },
+  {
     id: 'field', title: '艺术设计考察展板', en: 'FIELD STUDY BOARD', type: '调研展板 · 图文编排',
     summary: '把不同场所的考察记录整理成一张纵向展板。分区标题标记每组观察主题，现场图片、细节图和注释按从整体到局部的顺序编排。',
     albums: [
