@@ -1,5 +1,5 @@
 const main = document.querySelector('#main');
-const asset = name => 'assets/' + name + '.webp';
+const asset = name => 'assets/' + name + '.webp' + (/^(mist|olive|silk|cafe|bloom)-plan/.test(name) ? '?v=cad1' : '');
 const number = n => String(n).padStart(2, '0');
 const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间设计', song:'宋式餐厅空间设计'};
 const groups = {
@@ -94,6 +94,8 @@ function renderProject(project) {
           projectNames[project.id] ? '<h2>' + project.title + '</h2>' : ''}
         <p>${project.summary}</p>
         ${project.document ? '<a class="text-link" download href="' + project.document + '">下载全套图纸 · A3 PDF ↗</a>' : ''}
+        
+        ${project.cad ? '<p><a class="text-link" download href="' + project.cad + '">下载 CAD 平面布置图 · DXF ↗</a></p>' : ''}
         ${project.note ? '<p class="small">' + project.note + '</p>' : ''}
       </div>
       ${photoButton(currentImages[0], 0)}
