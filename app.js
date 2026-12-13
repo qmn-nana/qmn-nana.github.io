@@ -146,6 +146,7 @@ function renderRoute() {
   const [page, id, albumId] = location.hash.slice(1).split('/');
   const project = page === 'project' && projects.find(item => item.id === id);
   renderNavigation(page, project);
+  syncBar();
   const collection = project && project.albums.find(item => item.id === albumId);
   if (viewer.open) viewer.close();
   currentImages = [];
@@ -215,5 +216,22 @@ viewer.addEventListener('keydown',event => {
     showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   }
 });
+const bar = document.querySelector('.nav-bar');
+const up = document.querySelector('#to-top');
+function syncBar() {
+  document.documentElement.style.setProperty('--nav-height',bar.offsetHeight+'px');
+}
+function syncUp(){up.hidden = window.scrollY < 100}
+new ResizeObserver(syncBar).observe(bar);
+window.addEventListener('scroll',syncUp,{passive:true});
+up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+bar.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(link && link.hash===location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey){
+    e.preventDefault();
+    renderRoute();
+  }
+});
 window.addEventListener('hashchange',renderRoute);
 renderRoute();
+
