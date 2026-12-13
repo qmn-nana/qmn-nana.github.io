@@ -241,7 +241,12 @@ renderRoute();
   const hero=intro.querySelector('.nana');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const home=()=>!location.hash || location.hash==='#top';
-  const sprite=(el,row,i)=>el.style.backgroundPosition=(20*i)+'% '+(50*row)+'%';
+  const sprite=(el,row,i)=>{
+    const key=row===2?'jumping':'waving';
+    el.style.backgroundImage='url(assets/nana-'+key+'.webp)';
+    el.style.backgroundSize='500% 100%';
+    el.style.backgroundPosition=(25*(row?i:0))+'% 0';
+  };
   let timer,finishTimer;
   function play(el,row,cycles=1){
     clearTimeout(timer);
@@ -321,7 +326,7 @@ renderRoute();
     if(!skip && !reduced.matches && first){
       const b=first.getBoundingClientRect();
       const ghost=hero.cloneNode(true);
-      ghost.style.cssText='position:fixed;pointer-events:none;z-index:18;margin:0;left:'+a.x+'px;top:'+a.y+'px;width:'+a.width+'px';
+      ghost.style.cssText+=';position:fixed;pointer-events:none;z-index:18;margin:0;left:'+a.x+'px;top:'+a.y+'px;width:'+a.width+'px';
       document.body.append(ghost);
       const flight=ghost.animate([{transform:'none'},{transform:'translate('+(b.x+b.width/2-a.x-a.width/2)+'px,'+(b.y+b.height/2-a.y-a.height/2)+'px) scale('+b.width/a.width+')'}],{duration:700,easing:'cubic-bezier(.45,0,.17,1)'});
       first.parentNode.animate([{opacity:0},{opacity:1}],{delay:650,duration:200,fill:'backwards'});
@@ -333,8 +338,8 @@ renderRoute();
   document.querySelector('#skip-intro').onclick=()=>finish(true);
   new MutationObserver(()=>{if(ready&&!intro.open&&!main.querySelector('.escort'))sync()}).observe(main,{childList:true});
   window.addEventListener('hashchange',()=>{if(intro.open)finish(true)});
-  const img=new Image();
-  img.onload=()=>{
+  function startIntro(){
+
     ready=true;
     if(!home()||reduced.matches||scrollY>30||innerHeight<270||performance.now()>4000){sync();return}
     intro.showModal();
@@ -353,6 +358,17 @@ renderRoute();
     setTimeout(bounce,620);
     finishTimer=setTimeout(()=>finish(false),2980);
   };
-  img.src='assets/nana.webp';
+  function bypass(){ready=true;sync()}
+  if(!home()||reduced.matches)bypass();
+  else {
+    const preload=['poses','waving','jumping'].map(name=>{
+      const image=new Image();
+      image.src='assets/nana-'+name+'.webp';
+      return image.decode();
+    });
+    Promise.race([Promise.all(preload),new Promise(resolve=>setTimeout(()=>resolve(null),3500))])
+      .then(result=>result?startIntro():bypass(),bypass);
+  }
 })();
+
 

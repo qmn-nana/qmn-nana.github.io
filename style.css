@@ -146,11 +146,11 @@ html{scroll-padding-top:var(--nav-height,90px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #skip-intro:focus-visible{outline-width:1px;outline-offset:2px}
 
-.escort{position:relative;height:76px;margin-top:4px;isolation:isolate;z-index:4}
-.host{display:flex;align-items:center;width:fit-content;height:100%;gap:3px;font-size:13px}
+.escort{position:relative;height:clamp(110px,15vw,138px);margin-top:4px;isolation:isolate;z-index:4}
+.host{display:flex;align-items:center;width:fit-content;height:100%;gap:0;font-size:14px}
 .host span{order:2;padding:7px 13px;border-radius:17px 17px 17px 3px;background:var(--paper);border:1px solid var(--lavender);box-shadow:0 3px 10px #55426712;transform-origin:left bottom}
 .host:hover span{background:var(--mint-light)}
-.host .nana{width:64px;margin:0;filter:drop-shadow(0 2px 2px #55426720)}
+.host .nana{width:clamp(96px,13vw,120px);margin:0;filter:drop-shadow(0 2px 2px #55426720)}
 .host:is(.lean,.point,.read,.lens) .nana{aspect-ratio:1;background-image:url(assets/nana-poses.webp);background-size:200% 200%}
 .host.lean .nana{background-position:0 0;align-self:flex-end;clip-path:inset(0 0 18%);transform:translateY(18%)}
 .host.point .nana{background-position:100% 0}
@@ -158,12 +158,12 @@ html{scroll-padding-top:var(--nav-height,90px)}
 .host.lens .nana{background-position:100% 100%}
 .host.wave .nana{background-position:0 50%}
 .host.jump .nana{background-position:40% 100%}
-.escort+.sheet,.escort+.detail-grid{scroll-margin-top:80px}
+.escort+.sheet,.escort+.detail-grid{scroll-margin-top:clamp(114px,15vw,142px)}
 @media(min-width:1320px){
  .escort{height:0;margin:0}
- .host{position:absolute;right:calc(100% + 12px);top:12px;flex-direction:column;width:150px;height:auto;gap:0}
+ .host{position:absolute;right:calc(100% + 12px);top:12px;flex-direction:column;width:clamp(150px,11vw,184px);height:auto;gap:0}
  .host span{order:-1;text-align:center}
- .host .nana{width:98px}
+ .host .nana{width:clamp(148px,11vw,184px)}
  .host.lean .nana{align-self:center;transform:none;border-bottom:1px solid transparent}
  .escort+.sheet,.escort+.detail-grid{scroll-margin-top:14px}
 }
@@ -186,3 +186,4 @@ html{scroll-padding-top:var(--nav-height,90px)}
 @keyframes peek{0%{transform:translate(-50%,-20%) scale(.6);opacity:0}55%{transform:translate(-50%,-56%) rotate(-7deg)}85%{transform:translate(-50%,-50%) rotate(4deg);opacity:1}100%{transform:translate(-50%,-45%) scale(.85);opacity:0}}
 @keyframes hello-text{from{transform:translateY(12px) scale(.92);opacity:0}to{transform:none;opacity:1}}
 @media(max-height:420px){#hello .peek{width:100px}#hello section{padding:0}#hello[open] p{font-size:12px}}
+
