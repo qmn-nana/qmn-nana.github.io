@@ -132,7 +132,7 @@ function renderAbout() {
         <a class="resume-qr" href="#contents"><img src="assets/portfolio-qr.png" alt="作品集二维码" loading="lazy"><span>扫码查看作品集 ↗</span></a>
       </div>
     </div>
-  </section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
+  </section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>画平面图时，我习惯在心里走一遍。从进门换鞋到窗边落座，我在意每一步是否顺畅，也在意坐下后抬眼看见的风景。</p><p>设计海报时，我用构图和留白引导视线，让人第一眼看清主题，第二眼发现细节。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
 }
 function groupFor(project) {
   return Object.keys(groups).find(id => groups[id].ids.includes(project.id));

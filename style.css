@@ -197,6 +197,9 @@ html{scroll-padding-top:var(--nav-height,90px)}
 
 
 
+.sheet.philosophy p:not(.eyebrow) {text-wrap:balance;line-height:1.9}
+.philosophy p:not(.eyebrow)+p {margin-top:.85em}
+
 /* Resume */
 .sheet.resume {
   --cv-paper:#dad5c2;--cv-sage:#7f8a7a;--cv-rule:#171a173d;
