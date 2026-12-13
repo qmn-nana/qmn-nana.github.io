@@ -39,11 +39,16 @@ function contentsCard() {
 }
 function chapterCard(group, imageName, index, reverse = false) {
   const data = groups[group];
-  return `<a class="sheet chapter ${reverse ? 'reverse' : ''}" href="#${group}"><div class="chapter-copy"><p class="eyebrow">PROJECT ${index}</p><h2>${data.title}</h2><p class="script">${data.en}</p><p class="small">${group === 'residential' ? '雾屿两居室 / 栖青一居室 / 雅居 / 素韵' : '宋式餐厅 / 汉服专卖店'}</p><span class="page-action">打开项目分类 ↗</span></div><img src="${asset(imageName)}" alt="${data.title}作品预览" loading="lazy"></a>`;
+  return `<a class="sheet chapter ${reverse ? 'reverse' : ''}" href="#${group}"><div class="chapter-copy"><p class="eyebrow">PROJECT ${index}</p><h2>${data.title}</h2><p class="script">${data.en}</p><p class="small">${group === 'residential' ? '雾屿两居室 / 栖青一居室 / 木晞 / 织月' : '宋式餐厅 / 汉服专卖店'}</p><span class="page-action">打开项目分类 ↗</span></div><img src="${asset(imageName)}" alt="${data.title}作品预览" loading="lazy"></a>`;
 }
+const residentialTitles = {
+  home: '木晞 · 小型住宅',
+  suyun: '织月 · 别墅住宅'
+};
+
 function projectCard(project, index) {
   const [name, label] = project.albums[0].images[0];
-  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
+  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${residentialTitles[project.id] || projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
 }
 function boardChapter() {
  return '<a class="sheet chapter" href="#boards"><div class="chapter-copy"><p class="eyebrow">PROJECT THREE</p><h2>展板设计</h2><p class="script">Presentation<br>Boards</p><p class="small">住宅 / 餐饮 / 零售 / 考察</p><span class="page-action">打开项目展板 ↗</span></div><img class="board-preview" src="'+asset('suyun-board')+'" alt="素韵项目展板" loading="lazy"></a>';
@@ -120,8 +125,9 @@ function renderProject(project) {
   currentImages = project.albums[0].images;
   main.innerHTML = `<a class="back" href="#${group}">← 返回${groups[group].title}</a>
     <section class="sheet project-opening">
-      <div>${heading(project.en, projectTitle(project))}
-        ${projectNames[project.id] ? '<h2>' + project.title + '</h2>' : ''}
+      <div>${heading(project.en, residentialTitles[project.id] || projectTitle(project))}
+        ${residentialTitles[project.id] ? '<p class="small">' + project.title + ' · ' + projectTitle(project) + '</p>' :
+          projectNames[project.id] ? '<h2>' + project.title + '</h2>' : ''}
         <p>${project.summary}</p>
         ${project.document ? '<a class="text-link" download href="' + project.document + '">下载全套图纸 · A3 PDF ↗</a>' : ''}
         ${project.note ? '<p class="small">' + project.note + '</p>' : ''}
