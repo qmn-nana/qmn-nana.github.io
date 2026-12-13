@@ -22,7 +22,7 @@ const projects = [
   {
     id: 'mist', title: '雾屿 · 72㎡两居室', en: 'WU YU', type: '住宅概念方案',
     summary: '客厅与主卧朝南，次卧把书桌安排在北窗下。餐桌连接玄关与 U 形厨房，收纳沿墙展开。雾白柜体、浅灰石材与深色悬浮电视柜形成层次，灯光以磁吸轨道与暗藏灯带为主。',
-    note: '参考 TinyFloorPlan 的 9 × 8 米外轮廓重新布局。面积含墙体。AI 辅助设计及效果表现，图纸供方案交流，施工前需实测及专业复核。',
+    note: '参考 TinyFloorPlan 的 9 × 8 米外轮廓重新布局。面积含墙体。图纸供方案交流，施工前需实测及专业复核。',
     cad: 'assets/mist.dxf', document: 'assets/mist.pdf?v=cad1',
     albums: [
       album('views', '空间效果图', [
@@ -41,7 +41,7 @@ const projects = [
   {
     id: 'olive', title: '栖青 · 48㎡一居室', en: 'QI QING', type: '住宅概念方案',
     summary: '把南面两扇大窗分别留给起居和睡眠。北侧沿窗布置 L 形电厨，圆桌靠近备餐区。浅橡木地面连接卧室和客厅，橄榄绿从厨房墙砖延续到卧室织物。',
-    note: '参考 TinyFloorPlan 的 8 × 6 米外轮廓重新布局。面积含墙体。AI 辅助设计及效果表现，图纸供方案交流，施工前需实测及专业复核。',
+    note: '参考 TinyFloorPlan 的 8 × 6 米外轮廓重新布局。面积含墙体。图纸供方案交流，施工前需实测及专业复核。',
     cad: 'assets/olive.dxf', document: 'assets/olive.pdf?v=cad1',
     albums: [
       album('views', '空间效果图', [
@@ -239,7 +239,7 @@ const projects = [
   },
   {
     id: 'han', title: '云裳 · 汉服店', en: 'YUN SHANG', type: '商业空间概念方案',
-    summary: '沿两侧衣架选衣，在中央长案比对绣样与配饰。后场以帘幕围合试衣间，格栅后的圆镜梳妆台提供柔和补光。深色木作衬托浅色衣料，灯箱上的花枝与橱窗呼应。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', cad: 'assets/silk.dxf', document: 'assets/silk.pdf?v=cad1',
+    summary: '沿两侧衣架选衣，在中央长案比对绣样与配饰。后场以帘幕围合试衣间，格栅后的圆镜梳妆台提供柔和补光。深色木作衬托浅色衣料，灯箱上的花枝与橱窗呼应。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/silk.dxf', document: 'assets/silk.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["silk0", "衣廊与绣样长案"], ["silk2", "试衣间与全身镜"], ["silk3", "格栅梳妆台"]]),
       album('facade','门头设计',[['silk1','沿街门头与橱窗'],['silk-plan8','门头立面示意']],'contain'),
@@ -248,7 +248,7 @@ const projects = [
   },
   {
     id: 'cafe', title: '余烬 · 咖啡馆', en: 'EMBER COFFEE', type: '商业空间概念方案',
-    summary: '沿窗长椅延伸到点单区。弧形不锈钢吧台把菜单、收银终端和甜点柜排在同一视线内，右侧留给等候与取餐。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', cad: 'assets/cafe.dxf', document: 'assets/cafe.pdf?v=cad1',
+    summary: '沿窗长椅延伸到点单区。弧形不锈钢吧台把菜单、收银终端和甜点柜排在同一视线内，右侧留给等候与取餐。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/cafe.dxf', document: 'assets/cafe.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["cafe0", "吧台与客席"], ["cafe2", "临窗长椅"], ["cafe3", "菜单与收银台"]]),
       album('facade','门头设计',[['cafe1','沿街门头与橱窗'],['cafe-plan8','门头立面示意']],'contain'),
@@ -257,7 +257,7 @@ const projects = [
   },
   {
     id: 'bloom', title: '雾花 · 花艺店', en: 'MIST BLOOM', type: '商业空间概念方案',
-    summary: '橱窗透出中央花岛，顾客沿两侧挑选花材，再到后方工作台配花、修剪与包装。灰绿柜体与浅色石材让花色成为焦点。', note: 'AI 辅助效果表现，图纸仅供方案交流，非施工图。', cad: 'assets/bloom.dxf', document: 'assets/bloom.pdf?v=cad1',
+    summary: '橱窗透出中央花岛，顾客沿两侧挑选花材，再到后方工作台配花、修剪与包装。灰绿柜体与浅色石材让花色成为焦点。', note: '图纸仅供方案交流，非施工图。', cad: 'assets/bloom.dxf', document: 'assets/bloom.pdf?v=cad1',
     albums: [
       album('views','空间效果图',[["bloom0", "中央花岛"], ["bloom2", "包花工作台"]]),
       album('facade','门头设计',[['bloom1','沿街门头与橱窗'],['bloom-plan8','门头立面示意']],'contain'),
