@@ -149,7 +149,11 @@ function renderRoute() {
   const collection = project && project.albums.find(item => item.id === albumId);
   if (viewer.open) viewer.close();
   currentImages = [];
-  if (collection) renderAlbum(project, collection);
+  if (project && project.id === 'field') {
+    currentImages = project.albums[0].images;
+    main.innerHTML = `<a class="back" href="#posters">← 返回海报设计</a>
+      <section class="sheet full-board"><h1>${project.title}</h1>${photoButton(currentImages[0], 0)}</section>`;
+  } else if (collection) renderAlbum(project, collection);
   else if (project) renderProject(project);
   else if (page === 'boards' || page === 'board') renderGroup('posters');
   else if (Object.hasOwn(groups, page)) renderGroup(page);
@@ -189,6 +193,7 @@ function showPhoto(index) {
   fullImage.src = asset(name);
   fullImage.alt = label;
   caption.textContent = `${number(index+1)} / ${number(currentImages.length)} · ${label}`;
+  prev.hidden = next.hidden = currentImages.length === 1;
   prev.disabled = index === 0;
   next.disabled = index === currentImages.length - 1;
   setZoom(false);
