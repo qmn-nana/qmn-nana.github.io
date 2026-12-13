@@ -152,7 +152,7 @@ function renderRoute() {
   if (project && groupFor(project) === 'posters' && project.albums.length === 1 && project.albums[0].images.length === 1) {
     currentImages = project.albums[0].images;
     main.innerHTML = `<a class="back" href="#posters">← 返回海报设计</a>
-      <section class="sheet full-board"><h1>${project.title}</h1>${photoButton(currentImages[0], 0)}</section>`;
+      <section class="sheet full-board" aria-label="${project.title}">${photoButton(currentImages[0], 0)}</section>`;
   } else if (collection) renderAlbum(project, collection);
   else if (project) renderProject(project);
   else if (page === 'boards' || page === 'board') renderGroup('posters');
@@ -160,8 +160,8 @@ function renderRoute() {
   else if (page === 'interior') renderGroup('residential');
   else if (page === 'about') renderAbout();
   else renderHome();
-  const title = main.querySelector('h1');
-  document.title = title.textContent + ' · 屈梦娜';
+  const title = main.querySelector('h1, .full-board');
+  document.title = (title.getAttribute('aria-label') || title.textContent) + ' · 屈梦娜';
   window.scrollTo({top: 0, behavior: 'instant'});
   if (page === 'contents' || page === 'works') {
     document.getElementById('contents').scrollIntoView({behavior: 'instant'});
