@@ -123,9 +123,29 @@ function renderAlbum(project, collection) {
     <div class="bottom-back">${back}</div>`;
 }
 
+const navigation = document.querySelector('.site-header nav');
+const mainLinks = navigation.innerHTML;
+function renderNavigation(page, project) {
+  const group = project ? groupFor(project) : page === 'interior' ? 'residential' : page;
+  const scoped = group === 'residential' || group === 'commercial';
+  navigation.classList.toggle('project-links', scoped);
+  navigation.setAttribute('aria-label', scoped ? groups[group].title + '项目' : '主导航');
+  if (!scoped) {
+    navigation.innerHTML = mainLinks;
+    return;
+  }
+  navigation.innerHTML = '<a href="#contents">目录</a>' + groups[group].ids.map(id => {
+    const item = projects.find(entry => entry.id === id);
+    const title = displayTitles[id] || item.title;
+    const current = project && project.id === id ? ' aria-current="page"' : '';
+    return `<a href="#project/${id}" title="${title}"${current}>${title.split(' · ')[0]}</a>`;
+  }).join('');
+}
+
 function renderRoute() {
   const [page, id, albumId] = location.hash.slice(1).split('/');
   const project = page === 'project' && projects.find(item => item.id === id);
+  renderNavigation(page, project);
   const collection = project && project.albums.find(item => item.id === albumId);
   if (viewer.open) viewer.close();
   currentImages = [];
