@@ -265,12 +265,12 @@ renderRoute();
     step();
   }
   const hints={
-    '#contents':['先从目录开始吧','point'],
-    '#about':['认识一下设计师','lean'],
-    '#residential':['一起看看四套住宅','read'],
-    '#commercial':['来逛逛店铺和餐厅','point'],
-    '#posters':['看看海报里的细节','lens'],
-    '#top':['谢谢来访，回到封面','wave']
+    '#contents':['点击打开目录','point'],
+    '#about':['点击查看简历','lean'],
+    '#residential':['点击看住宅设计','read'],
+    '#commercial':['点击看商业空间','point'],
+    '#posters':['点击看海报','lens'],
+    '#top':['点击回到封面','wave']
   };
   let observer,first,ready=false;
   const poses=['lean','point','read','lens','wave','jump'];
@@ -299,19 +299,25 @@ renderRoute();
       let link=card.getAttribute('href')||'#contents';
       let [text,pose]=hints[link]||['浏览作品目录','lean'];
       let target=null;
-      if(card.id==='contents'){text='先看居住空间？';pose='read';link='#residential'}
+      if(card.id==='contents'){text='点击看居住空间';pose='read';link='#residential'}
       if(card.matches('.project-card')){
         const title=card.querySelector('h2').textContent.split(' · ')[0];
-        text='打开「'+title+'」';pose=poses[i%poses.length];
+        text='点击看「'+title+'」';pose=poses[i%poses.length];
       }
-      if(card.matches('.resume')){text='看看设计理念';pose='lean';target=main.querySelector('.philosophy')}
-      if(card.matches('.philosophy')){text='去看作品目录';pose='read'}
-      if(card.matches('.project-opening')){text='往下看项目图集';pose='point';target=main.querySelector('.album-grid')}
-      if(card.matches('.album-grid')){text='打开第一组图';pose='read';link=card.querySelector('a').hash}
-      if(card.matches('.album-images,.full-board')){text='点这里放大看';pose='lens';target=card.querySelector('[data-photo]')}
+      if(card.matches('.resume')){text='点击看设计理念';pose='lean';target=main.querySelector('.philosophy')}
+      if(card.matches('.philosophy')){text='点击打开目录';pose='read'}
+      if(card.matches('.project-opening')){text='点击浏览图集';pose='point';target=main.querySelector('.album-grid')}
+      if(card.matches('.album-grid')){text='点击看第一组图';pose='read';link=card.querySelector('a').hash}
+      if(card.matches('.album-images,.full-board')){text='点击放大图片';pose='lens';target=card.querySelector('[data-photo]')}
       const slot=document.createElement('div'),a=guide.cloneNode(true);
       slot.className='escort';a.removeAttribute('id');a.hidden=false;a.className='host '+pose;
-      a.href=link;a.setAttribute('aria-label',text);a.querySelector('span').textContent=text+' ↗';
+      a.href=link;a.setAttribute('aria-label',text);const bubble=a.querySelector('span');
+      bubble.textContent=text;
+      const icon=document.createElement('i');
+      icon.setAttribute('aria-hidden','true');
+      icon.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      icon.style.setProperty('--angle',link==='#top'?'-90deg':target?.matches('button')?'-45deg':target?'90deg':'0deg');
+      bubble.append(icon);
       if(target)a.onclick=e=>{e.preventDefault();if(target.matches('button'))target.click();else target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})};
       slot.append(a);card.before(slot);observer.observe(card);
       if(!i)first=a.querySelector('.nana');
@@ -370,5 +376,7 @@ renderRoute();
       .then(result=>result?startIntro():bypass(),bypass);
   }
 })();
+
+
 
 
