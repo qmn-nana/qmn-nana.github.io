@@ -102,7 +102,10 @@ function resumeTools(graphic) {
       <a href="#about"${graphic ? '' : ' aria-current="page"'}>室内设计简历</a>
       <a href="#about/graphic"${graphic ? ' aria-current="page"' : ''}>平面设计简历</a>
     </div>
-    ${graphic ? '<a class="cv-download" href="assets/resume-graphic.pdf?v=1216b" download="屈梦娜-平面设计简历.pdf">下载简历 PDF ↓</a>' : ''}
+    ${graphic ? `<div class="cv-files" role="group" aria-label="下载平面设计简历">
+      <a class="cv-download" href="assets/resume-graphic.pdf?v=1216b" download="屈梦娜-平面设计简历.pdf" aria-label="下载单页简历 PDF">单页 PDF ↓</a>
+      <a class="cv-mobile-download" href="assets/resume-graphic-mobile.pdf" download="屈梦娜-平面设计简历与作品集.pdf" aria-label="下载简历与作品集 PDF，12 页，约 7 MB">含作品 PDF ↓</a>
+    </div>` : ''}
   </div>`;
 }
 
@@ -203,7 +206,9 @@ function renderAbout(graphic = false) {
     <div class="cv-rail">
       <div class="cv-id">
         <div><strong>屈梦娜</strong><p>求职意向<span>　/　</span><b>${graphic ? '平面设计实习生' : '室内设计师助理'}</b></p></div>
-        <img src="${asset('portrait')}" alt="屈梦娜简历照片">
+        ${graphic ? `<a class="cv-portrait-link" href="#posters" aria-label="查看全部平面作品">
+          <img src="${asset('portrait')}" alt="屈梦娜简历照片"><span>查看作品 ↗</span>
+        </a>` : `<img src="${asset('portrait')}" alt="屈梦娜简历照片">`}
       </div>
       <div class="cv-side">
         ${graphic ? graphicSkills() + campus : campus + `<section class="cv-skills">
