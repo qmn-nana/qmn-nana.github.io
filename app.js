@@ -5,7 +5,7 @@ const projectNames = {home:'小型居住空间设计', suyun:'别墅居住空间
 const groups = {
   residential: {title:'居住空间设计', en:'Residential Design', ids:['maple','mist','olive','home','suyun'], back:'#top'},
   commercial: {title:'商业空间设计', en:'Commercial Design', ids:['han','cafe','bloom','song'], back:'#top'},
-  posters: {title:'海报设计', en:'Poster Design', ids:['manor','jasmine','eaves','feast','field'], back:'#top'},
+  posters: {title:'海报设计', en:'Poster Design', ids:['butterfly','pagoda','papercut','manor','jasmine','feast','eaves','field'], back:'#top'},
   graphic: {title:'平面设计', en:'Graphic Design', ids:['manor','graphic','field'], back:'#contents'},
   research: {title:'空间研究与图纸', en:'Studies & Drawings', ids:['mirror','heal','drawing'], back:'#contents'}
 };
@@ -17,13 +17,28 @@ function cover(thanks = false) {
   return `<a class="sheet cover ${thanks ? 'thanks' : ''}" href="${thanks ? '#top' : '#contents'}" aria-label="${thanks ? '感谢观看，返回封面' : '作品集封面，打开目录'}"><div class="binding" aria-hidden="true"><i></i><i></i><i></i></div><div class="cover-meta"><span>Qu Mengna</span><span>Environmental Design.<br>Visual Communication.</span></div><div class="cover-title"><h1>${thanks ? '感谢观看' : '作品集'}</h1><p>居住空间 / 商业空间 / 平面设计</p><p class="english">Residential / Commercial / Graphic Design</p></div><span class="spark spark-one" aria-hidden="true">✧</span><span class="spark spark-two" aria-hidden="true">✧</span><p class="cover-word">${thanks ? 'Thank You' : 'Portfolio'}</p><span class="page-action">${thanks ? '返回封面' : '打开目录'} ↗</span></a>`;
 }
 function aboutCard() {
-  return `<a class="sheet about-card" href="#about"><div class="ornament"><p class="eyebrow">ABOUT ME / 2026</p><div class="about-layout"><div><h2>关于我</h2><h3>屈梦娜</h3><p>环境艺术设计 · 本科在读</p><p>从居住与商业空间，到图文版式。<br>关注功能、材料与阅读的节奏，<br>让设计回应具体的使用需求。</p><p class="small">AutoCAD / 3ds Max / SketchUp<br>D5 / Photoshop</p></div><figure><span class="script">About Me</span><img src="${asset('portrait')}" alt="屈梦娜简历照片"></figure></div><span class="page-action">阅读个人简历 ↗</span></div></a>`;
+  return `<section class="sheet about-card" aria-label="关于屈梦娜">
+    <div class="ornament">
+      <p class="eyebrow">ABOUT ME / 2026</p>
+      <div class="about-layout">
+        <div><h2>关于我</h2><h3>屈梦娜</h3><p>环境艺术设计 · 本科在读</p>
+          <p>从居住与商业空间，到图文版式。<br>关注功能、材料与阅读的节奏，<br>让设计回应具体的使用需求。</p>
+          <p class="small"><span>AutoCAD / 3ds Max</span><span>SketchUp / D5</span><span>Photoshop / Illustrator</span></p>
+        </div>
+        <figure><span class="script">About Me</span><img src="${asset('portrait')}" alt="屈梦娜简历照片"></figure>
+      </div>
+      <div class="cv-choices">
+        <a href="#about">室内设计简历 <span aria-hidden="true">↗</span></a>
+        <a href="#about/graphic">平面设计简历 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>`;
 }
 function contentsCard() {
   return `<section class="sheet contents-card" id="contents">
     <p class="script">Contents</p><h2>目录</h2>
     <div class="contents-links" role="navigation" aria-label="作品集目录" tabindex="-1">
-      <a href="#about"><span>01</span>个人简历<small>About Me</small></a>
+      <a href="#about"><span>01</span>个人简历<small>室内设计 / 平面设计</small></a>
       <a href="#residential"><span>02</span>居住空间设计<small>Residential Design</small></a>
       <a href="#commercial"><span>03</span>商业空间设计<small>Commercial Design</small></a>
       <a href="#posters"><span>04</span>海报设计<small>Poster Design</small></a>
@@ -42,14 +57,28 @@ const displayTitles = { song:'晋味宋坊 · 宋式餐厅',
 
 function projectCard(project, index) {
   const [name, label] = project.albums[0].images[0];
-  return `<a class="sheet project-card" href="#project/${project.id}"><div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p><h2>${displayTitles[project.id] || projectTitle(project)}</h2><p class="script">${project.en}</p><p class="small">${project.title} · ${project.type}</p><span class="page-action">阅读设计内容 ↗</span></div><img class="${groupFor(project) === 'posters' ? 'board-preview' : ''}" src="${asset(name)}" alt="${label}" loading="lazy"></a>`;
+  const poster = groupFor(project) === 'posters';
+  const subtitle = poster ? project.type : project.title + ' · ' + project.type;
+  return `<a class="sheet project-card${poster ? ' poster-card' : ''}" href="#project/${project.id}">
+    <div class="project-card-copy"><p class="eyebrow">SELECTED WORK ${number(index+1)}</p>
+      <h2>${displayTitles[project.id] || projectTitle(project)}</h2>
+      <p class="script">${project.en}</p><p class="small">${subtitle}</p>
+      <span class="page-action">${poster ? (project.id === 'field' ? '查看展板' : '查看海报') : '阅读设计内容'} ↗</span>
+    </div>
+    <img class="${poster ? 'board-preview' : ''}" src="${asset(project.preview || name)}" alt="${label}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+  </a>`;
 }
 function posterChapter() {
-  return `<a class="sheet chapter reverse" href="#posters">
+  return `<a class="sheet chapter reverse poster-chapter" href="#posters" aria-label="海报设计，查看全部作品">
     <div class="chapter-copy"><p class="eyebrow">POSTER SERIES</p><h2>海报设计</h2>
-    <p class="script">Poster Design</p><p class="small">系列海报 / 茶饮 / 展览 / 餐饮 / 考察展板</p>
-    <span class="page-action">查看作品 ↗</span></div>
-    <img class="board-preview" src="${asset('manor0')}" alt="序幕庄园系列主海报" loading="lazy">
+      <p class="script">Poster Design</p><p class="small"><span>产品海报 / 文化插画</span><span>活动主视觉 / 考察展板</span></p>
+      <div class="poster-pair">
+        <img src="${asset('poster-pagoda-thumb')}" alt="应县木塔" loading="lazy">
+        <img src="${asset('poster-papercut-thumb')}" alt="纸上生花" loading="lazy">
+      </div>
+      <span class="page-action">查看全部作品 ↗</span>
+    </div>
+    <img class="board-preview" src="${asset('poster-butterfly-card')}" width="900" height="1273" alt="花知晓灵感海报 · 蝶影花笺" loading="lazy">
   </a>`;
 }
 function renderHome() {
@@ -57,19 +86,84 @@ function renderHome() {
 }
 function renderGroup(id) {
   const group = groups[id];
-  main.innerHTML = `<a class="back" href="${group.back}">← 返回作品集</a><div class="section-heading">${heading(group.en,group.title)}<p>点击卡片，阅读每一个项目的设计内容。</p></div>` + group.ids.map((id,i) => projectCard(projects.find(p => p.id === id),i)).join('');
+  const details = id === 'posters'
+    ? '<a class="graphic-resume-link" href="#about/graphic">平面设计简历 ↗</a>'
+    : '<p>点击卡片，阅读每一个项目的设计内容。</p>';
+  main.innerHTML = `<a class="back" href="${group.back}">← 返回作品集</a>
+    <div class="section-heading${id === 'posters' ? ' poster-heading' : ''}">
+      <div>${heading(group.en,group.title)}</div>${details}
+    </div>` + group.ids.map((key,i) => projectCard(projects.find(p => p.id === key),i)).join('');
 }
-function renderAbout() {
-  main.innerHTML = `<a class="back" href="#top">← 返回作品集</a><section class="sheet resume" aria-label="屈梦娜的求职简历">
+
+function resumeTools(graphic) {
+  return `<div class="cv-toolbar">
+    <a class="back" href="#top">← 返回作品集</a>
+    <div class="cv-switch" role="navigation" aria-label="切换简历">
+      <a href="#about"${graphic ? '' : ' aria-current="page"'}>室内设计简历</a>
+      <a href="#about/graphic"${graphic ? ' aria-current="page"' : ''}>平面设计简历</a>
+    </div>
+    ${graphic ? '<a class="cv-download" href="assets/resume-graphic.pdf" download="屈梦娜-平面设计简历.pdf">下载简历 PDF ↓</a>' : ''}
+  </div>`;
+}
+
+function graphicWork() {
+  const thumbs = groups.posters.ids.map(id => {
+    const item = projects.find(p => p.id === id);
+    const href = id === 'manor' ? '#project/manor/posters' : '#project/' + id;
+    return `<a href="${href}" aria-label="查看${item.title}" title="${item.title}">
+      <img src="${asset('poster-'+id+'-thumb')}" alt="${item.title}" decoding="async">
+    </a>`;
+  }).join('');
+  return `<section class="cv-section graphic-work">
+    <div class="cv-work-title"><h2>平面设计作品</h2><a href="#posters">全部海报 ↗</a></div>
+    <div class="cv-thumbs">${thumbs}</div>
+    <h3><span><a href="#project/butterfly">蝶影花笺</a> / <a href="#project/jasmine">伯牙绝弦</a> / <a href="#project/feast">晋味家宴</a></span><small>产品海报 · 个人练习</small></h3>
+    <p>用蓝蝶衬托粉色腮红，以茉莉花和水波呼应茶饮的清香。家宴海报以铜锅为中心，用暖光突出菜品，让蒸汽融入远山。</p>
+    <h3><span><a href="#project/pagoda">应县木塔</a> / <a href="#project/papercut">纸上生花</a></span><small>文化海报 · 矢量插画</small></h3>
+    <p>用 Illustrator 分层绘制檐口与斗拱，以朱红日轮衬出木塔轮廓。借鉴广灵染色剪纸，在凤羽与牡丹花瓣之间刻出透空纹样。</p>
+    <h3><a href="#project/manor/posters">序幕庄园<span class="cv-role">剧本杀活动主视觉</span></a><small>A3 系列海报</small></h3>
+    <p>以白兔送信为主视觉，将复古花纹延续到选本指南和花房海报。用三扇拱门并列展示剧本，方便玩家对照题材和参与人数。</p>
+    <h3><span><a href="#project/eaves">檐下</a> / <a href="#project/field">晋韵琉璃·古建华章</a></span><small>展览海报与考察展板</small></h3>
+    <p>摄影展海报以飞檐为主体，在上方留白处安排展名、日期和地点。考察展板将实景照片与手绘线稿并置，用局部标注拆解斗拱结构。</p>
+  </section>`;
+}
+
+function graphicSkills() {
+  return `<section class="cv-skills">
+    <h2>专业能力</h2>
+    <h3 lang="en">Adobe Photoshop</h3>
+    <p>能完成抠图、图像合成和调色，统一不同素材的光影，制作活动海报和新媒体配图。</p>
+    <h3>Adobe Illustrator（AI）</h3>
+    <p>可绘制简单的矢量图形，调整文字间距和图形对齐方式，完成基础图文排版。</p>
+    <h3>活动视觉延展</h3>
+    <p>提取主视觉的配色和图形，延展到系列海报与活动指南，突出主题、时间和参与方式。</p>
+    <h3>三维表现</h3>
+    <p>使用 3ds Max、SketchUp 建模，在 D5 中调整材质、灯光和镜头，渲染室内效果图。</p>
+  </section>`;
+}
+
+function renderAbout(graphic = false) {
+  const title = graphic ? '平面设计简历' : '室内设计简历';
+  const tags = graphic
+    ? ['活动主视觉', '产品海报', '图文排版', '三维表现']
+    : ['空间规划', '图纸深化', '三维表现', '视觉传达'];
+  const campus = `<section class="cv-campus">
+          <h2>校园经历</h2>
+          <h3>室内设计社团　|　社长</h3>
+          <p><b>技术讲座</b>　社团指导老师邀请本地设计老师开展技术讲座，我负责协调讲座安排，组织社员提问交流。</p>
+          <p><b>项目研讨</b>　组织社员为指导老师提供的项目设计方案，比较不同布局与动线，讨论改进方法。</p>
+        </section>`;
+  main.innerHTML = `${resumeTools(graphic)}
+    <section class="sheet resume${graphic ? ' cv-graphic' : ''}" aria-label="屈梦娜的${title}">
     <div class="cv-main">
       <header class="cv-intro">
-        <h1 lang="en" aria-label="个人简历">RESUME</h1>
+        <h1 aria-label="${title}"><span lang="en">RESUME</span></h1>
         <div class="cv-info">
-          <span>室内设计 · 平面设计</span>
-          <a href="#top">作品集　qmn-nana.github.io ↗</a>
+          ${graphic ? '<span>平面设计 · 线上实习</span><a href="#posters">平面作品集 ↗</a>' : '<span>室内设计 · 平面设计</span><a href="#top">作品集　qmn-nana.github.io ↗</a>'}
         </div>
-        <div class="cv-tags"><b>核心标签</b><span>空间规划</span><span>图纸深化</span><span>三维表现</span><span>视觉传达</span></div>
+        <div class="cv-tags"><b>核心标签</b>${tags.map(tag => `<span>${tag}</span>`).join('')}</div>
       </header>
+      ${graphic ? graphicWork() : ''}
       <section class="cv-section">
         <h2>实习经历</h2>
         <h3><span>山西太有文化创意有限公司<span class="cv-role">设计师助理</span></span><small>在校期间实习 · 1 个月</small></h3>
@@ -78,11 +172,11 @@ function renderAbout() {
         </ul>
         <h3><span>浙江耀华规划建筑设计有限公司<wbr>大同分公司</span><small>2025.04 — 2025.06 · 3 个月</small></h3>
         <ul>
-          <li>参与「<a href="#project/home">雅居</a>」约 89 ㎡ 现代简约三居室设计，<br class="cv-break">连通客餐厅，在玄关设置换鞋凳与收纳柜。</li>
-          <li>根据测绘草图绘制家具布置、地面铺装和天花图，<br class="cv-break">结合客餐厅、卧室及厨房立面推敲收纳布局。</li>
+          ${graphic ? `<li>参与「<a href="#project/home">雅居</a>」约 89 ㎡ 现代简约三居室设计，根据测绘草图绘制家具布置、地面铺装及天花图，结合立面图推敲玄关和卧室的收纳布局。</li>` : `<li>参与「<a href="#project/home">雅居</a>」约 89 ㎡ 现代简约三居室设计，<br class="cv-break">连通客餐厅，在玄关设置换鞋凳与收纳柜。</li>
+          <li>根据测绘草图绘制家具布置、地面铺装和天花图，<br class="cv-break">结合客餐厅、卧室及厨房立面推敲收纳布局。</li>`}
         </ul>
       </section>
-      <section class="cv-section">
+      ${graphic ? '' : `<section class="cv-section">
         <h2>代表项目</h2>
         <h3><a href="#project/suyun">素韵<span class="cv-role">别墅室内设计</span> ↗</a></h3>
         <ul>
@@ -94,7 +188,7 @@ function renderAbout() {
           <li>沿主通道布置接待、等候、散座与包间，<br class="cv-break">用花窗和木格栅分隔卡座，保留相邻区域的采光。</li>
           <li>通过功能分区图和流线图说明顾客从进店到落座的路径，<br class="cv-break">绘制门头、就餐区及包间立面图。</li>
         </ul>
-      </section>
+      </section>`}
       <div class="cv-study">
         <section>
           <h2>教育背景</h2>
@@ -108,17 +202,11 @@ function renderAbout() {
     </div>
     <div class="cv-rail">
       <div class="cv-id">
-        <div><strong>屈梦娜</strong><p>求职意向<span>　/　</span><b>室内设计师助理</b></p></div>
+        <div><strong>屈梦娜</strong><p>求职意向<span>　/　</span><b>${graphic ? '平面设计实习生' : '室内设计师助理'}</b></p></div>
         <img src="${asset('portrait')}" alt="屈梦娜简历照片">
       </div>
       <div class="cv-side">
-        <section class="cv-campus">
-          <h2>校园经历</h2>
-          <h3>室内设计社团　|　社长</h3>
-          <p><b>技术讲座</b>　社团指导老师邀请本地设计老师开展技术讲座，我负责协调讲座安排，组织社员提问交流。</p>
-          <p><b>项目研讨</b>　组织社员为指导老师提供的项目设计方案，比较不同布局与动线，讨论改进方法。</p>
-        </section>
-        <section class="cv-skills">
+        ${graphic ? graphicSkills() + campus : campus + `<section class="cv-skills">
           <h2>专业能力</h2>
           <h3>空间规划</h3>
           <p>结合户型、采光和使用需求划分功能区，推敲家具尺度、收纳位置与通行动线。</p>
@@ -128,8 +216,10 @@ function renderAbout() {
           <p>使用 3ds Max、SketchUp 建模，在 D5 中调整材质、灯光和镜头，渲染室内效果图。</p>
           <h3>视觉传达</h3>
           <p>使用 Photoshop 处理效果图，编排项目展板、建筑考察图文与商业海报。</p>
-        </section>
-        <a class="resume-qr" href="#contents"><img src="assets/portfolio-qr.png" alt="作品集二维码" loading="lazy"><span>扫码查看作品集 ↗</span></a>
+        </section>`}
+        ${graphic ?
+          '<a class="resume-qr" href="#posters"><img src="assets/posters-qr.png" alt="平面作品集二维码" loading="lazy"><span>扫码查看平面作品集 ↗</span></a>' :
+          '<a class="resume-qr" href="#contents"><img src="assets/portfolio-qr.png" alt="作品集二维码" loading="lazy"><span>扫码查看作品集 ↗</span></a>'}
       </div>
     </div>
   </section><section class="sheet philosophy"><p class="eyebrow">DESIGN UNDERSTANDING</p><h2>我的设计理解</h2><p>先理解人与空间的关系，再决定材料、光线和家具的位置。室内设计从使用需求开始，平面设计从信息顺序开始，我希望每一份方案都能清楚表达自己的思考。</p><a class="text-link" href="#contents">进入作品目录 ↗</a></section>`;
@@ -200,9 +290,10 @@ function renderAlbum(project, collection) {
 const navigation = document.querySelector('.site-header nav');
 const mainLinks = navigation.innerHTML;
 function renderNavigation(page, project) {
-  const group = project ? groupFor(project) : page === 'interior' ? 'residential' : page;
+  const group = project ? groupFor(project) : page === 'interior' ? 'residential' : ['boards','board'].includes(page) ? 'posters' : page;
   const scoped = ['residential', 'commercial', 'posters'].includes(group);
   navigation.classList.toggle('project-links', scoped);
+  navigation.classList.toggle('poster-links', group === 'posters');
   navigation.setAttribute('aria-label', scoped ? groups[group].title + '项目' : '主导航');
   if (!scoped) {
     navigation.innerHTML = mainLinks;
@@ -211,8 +302,9 @@ function renderNavigation(page, project) {
   navigation.innerHTML = '<a href="#contents">目录</a>' + groups[group].ids.map(id => {
     const item = projects.find(entry => entry.id === id);
     const title = displayTitles[id] || item.title;
+    const label = id === 'field' ? '考察展板' : title.split(' · ')[0];
     const current = project && project.id === id ? ' aria-current="page"' : '';
-    return `<a href="#project/${id}" title="${title}"${current}>${title.split(' · ')[0]}</a>`;
+    return `<a href="#project/${id}" title="${title}"${current}>${label}</a>`;
   }).join('');
 }
 
@@ -233,7 +325,7 @@ function renderRoute() {
   else if (page === 'boards' || page === 'board') renderGroup('posters');
   else if (Object.prototype.hasOwnProperty.call(groups, page)) renderGroup(page);
   else if (page === 'interior') renderGroup('residential');
-  else if (page === 'about') renderAbout();
+  else if (page === 'about') renderAbout(id === 'graphic');
   else renderHome();
   const title = main.querySelector('h1, .full-board');
   document.title = (title.getAttribute('aria-label') || title.textContent) + ' · 屈梦娜';
@@ -241,7 +333,7 @@ function renderRoute() {
   if (page === 'contents' || page === 'works') {
     document.getElementById('contents').scrollIntoView({behavior: 'instant'});
   }
-  if (project) {
+  if (project || page === 'about') {
     title.tabIndex = -1;
     title.focus({preventScroll: true});
   }
@@ -371,6 +463,7 @@ renderRoute();
       let link=card.getAttribute('href')||'#contents';
       let [text,pose]=hints[link]||['浏览作品目录','lean'];
       let target=null;
+      if(card.matches('.about-card')){text='点选简历，了解我的经历';pose='lean';link='#about';target=card.querySelector('.cv-choices')}
       if(card.id==='contents'){
         text='点选目录，看看你感兴趣的内容';
         pose='read';
@@ -378,9 +471,10 @@ renderRoute();
       }
       if(card.matches('.project-card')){
         const title=card.querySelector('h2').textContent.split(' · ')[0];
-        text='点击看「'+title+'」';pose=poses[i%poses.length];
+        text=card.matches('.poster-card') ? (card.hash==='#project/field' ? '查看考察展板' : '看「'+title+'」') : '点击看「'+title+'」';pose=poses[i%poses.length];
       }
       if(card.matches('.resume')){text='点击看设计理念';pose='lean';target=main.querySelector('.philosophy')}
+      if(card.matches('.cv-graphic')){text='点击看全部海报';pose='lens';target=null;link='#posters'}
       if(card.matches('.philosophy')){text='点击打开目录';pose='read'}
       if(card.matches('.project-opening')){text='点击浏览图集';pose='point';target=main.querySelector('.album-grid')}
       if(card.matches('.album-grid')){text='点击看第一组图';pose='read';link=card.querySelector('a').hash}
@@ -400,7 +494,8 @@ renderRoute();
         e.preventDefault();
         if(target.matches('button'))return target.click();
         if(isContents)target.focus({preventScroll:true});
-        target.scrollIntoView({block:isContents?'center':'start',behavior:reduced.matches?'instant':'smooth'});
+        if(target.matches('.cv-choices'))target.querySelector('a').focus({preventScroll:true});
+        target.scrollIntoView({block:isContents || target.matches('.cv-choices')?'center':'start',behavior:reduced.matches?'instant':'smooth'});
       };
       slot.append(a);card.before(slot);observer?.observe(card);
       if(!i)first=a.querySelector('.nana');

@@ -325,6 +325,21 @@ const projects = [
     ],
   },
   {
+    id: 'butterfly', title: '蝶影花笺', en: 'BUTTERFLY BLUSH', type: '花知晓 · 腮红概念海报',
+    preview: 'poster-butterfly-card',
+    albums: [album('poster','蝶影花笺',[['poster-butterfly','蝶影花笺 · 花知晓腮红概念海报']],'contain')]
+  },
+  {
+    id: 'pagoda', title: '应县木塔', en: 'YINGXIAN WOODEN PAGODA', type: '山西古建筑 · 矢量插画',
+    preview: 'poster-pagoda-card',
+    albums: [album('poster','应县木塔',[['poster-pagoda','应县木塔 · 朱红日轮与青绿群山间的佛宫寺释迦塔']],'contain')]
+  },
+  {
+    id: 'papercut', title: '纸上生花', en: 'PHOENIX AND PEONIES', type: '山西非遗 · 广灵染色剪纸',
+    preview: 'poster-papercut-card',
+    albums: [album('poster','纸上生花',[['poster-papercut','纸上生花 · 广灵染色剪纸，凤穿牡丹']],'contain')]
+  },
+  {
     id: 'jasmine', title: '伯牙绝弦', en: 'CHAGEE', type: '霸王茶姬 · 茉莉雪芽',
     albums: [album('poster','伯牙绝弦',[['jasmine','霸王茶姬 · 茉莉雪芽 · 伯牙绝弦']],'contain')]
   },

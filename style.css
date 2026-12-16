@@ -339,3 +339,131 @@ html:has(#hello[open]) {overflow:hidden}
  .cv-section h3>span .cv-role {display:block}
  .cv-section h3>span .cv-role::before {content:none}
 }
+
+
+/* Separate résumé choices on the home page and in both résumés. */
+.about-card .ornament{display:flex;flex-direction:column}
+.about-card .about-layout{height:auto;flex:1;min-height:0}
+.cv-choices,.cv-toolbar,.cv-switch,.poster-heading,.cv-work-title{display:flex;align-items:center;gap:16px}
+.cv-choices{justify-content:flex-start;gap:clamp(14px,3.5vw,36px);margin-top:14px}
+.cv-choices a,.graphic-resume-link,.cv-download{display:inline-flex;align-items:center;gap:.65em;font-size:14px;font-weight:500;border-bottom:1px solid var(--line);min-height:36px}
+.cv-choices a:hover,.graphic-resume-link:hover,.cv-download:hover{border-color:currentColor;color:#392251}
+.cv-choices a:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.cv-choices a:last-child{position:relative;z-index:1}
+.cv-toolbar{margin:16px 0 24px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
+.cv-toolbar .back{margin:0;justify-self:start}
+.cv-switch{justify-content:center;gap:0;border-bottom:1px solid #a797c6}
+.cv-switch a{padding:10px 18px;font-size:15px;line-height:1.4;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.cv-switch a[aria-current]{border-color:var(--ink);font-weight:700}
+.cv-switch a:hover,.cv-switch a:focus-visible{background:#ffffff63}
+.cv-download{justify-self:end}
+.poster-heading,.cv-work-title{justify-content:space-between;flex-wrap:wrap}
+.poster-heading{gap:4px 24px}
+.poster-heading h1{margin-bottom:0}
+.poster-chapter .chapter-copy::before{display:none}
+.poster-chapter .small span{display:inline-block;white-space:nowrap}
+.poster-chapter .small span+span::before{content:" / ";white-space:pre}
+@media(max-width:820px){
+ .poster-chapter .small span{display:block}
+ .poster-chapter .small span+span::before{content:none}
+ .poster-chapter .small{font-size:clamp(10px,2.8vw,13px)}
+}
+.poster-chapter .poster-pair{display:flex;align-items:start;gap:6%;margin-top:34px}
+.poster-chapter .poster-pair img{width:38%;aspect-ratio:297/420;object-fit:contain;box-shadow:2px 4px 10px #4c3a5d22}
+.poster-card .project-card-copy,.poster-chapter .chapter-copy{min-width:0}
+.poster-card .script{font-size:clamp(23px,2.5vw,30px);overflow-wrap:anywhere}
+.poster-card .board-preview,.poster-chapter>.board-preview{aspect-ratio:297/420;min-height:0;height:100%;width:100%;align-self:center;object-position:center}
+.poster-card .board-preview{aspect-ratio:auto}
+.poster-card .project-card-copy,.poster-chapter .chapter-copy{display:flex;flex-direction:column;justify-content:center}
+.poster-card h2{margin-top:30px}
+.site-header .poster-links{gap:5px clamp(10px,1.5vw,20px);flex-wrap:wrap;justify-content:flex-end;display:flex;max-width:none}
+.site-header .poster-links a{line-height:1.5}
+.site-header:has(.poster-links) .wordmark{white-space:nowrap}
+.cv-work-title{margin-bottom:1em;gap:8px}
+.cv-graphic .cv-work-title h2{margin-bottom:0}
+.cv-work-title>a{font-size:.85em}
+.cv-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.95em .8em;margin:0 0 1.45em}
+.cv-thumbs a{display:grid;place-items:center;position:relative}
+.cv-thumbs img{width:100%;aspect-ratio:297/420;object-fit:contain}
+.cv-thumbs a:hover img,.cv-thumbs a:focus-visible img{filter:brightness(1.06)}
+.cv-graphic .graphic-work h3{justify-content:space-between;gap:.25em .6em;margin-bottom:.35em}
+.cv-graphic .graphic-work h3 small{font-size:.8em}
+.cv-graphic .graphic-work h3 span{word-break:normal}
+.cv-graphic .graphic-work p{font-size:.97em;text-wrap:pretty}
+.cv-graphic .graphic-work p+h3{margin-top:1.25em}
+.cv-graphic .cv-section{justify-content:flex-start}
+.cv-graphic .cv-skills{padding-top:0;border-bottom:1px solid var(--cv-rule);padding-bottom:1.4em}
+.cv-graphic .cv-campus{padding-top:1.4em;border:0}
+.cv-graphic .cv-rail h3{overflow-wrap:break-word}
+.cv-graphic .cv-skills p{text-wrap:pretty}
+.about-card .about-layout p,.poster-card .small,.poster-chapter .small,.poster-card .script{text-wrap:balance}
+.about-card .small span{display:inline-block}
+.about-card .small span:not(:last-child)::after{content:" / ";white-space:pre}
+@media(min-width:821px){
+ .cv-graphic .cv-side{font-size:1em;line-height:1.78;justify-content:space-between}
+ .cv-graphic .cv-skills p+h3{margin-top:1.55em}
+ .cv-graphic .cv-campus{padding-block:1.7em}
+ .cv-graphic .resume-qr{margin-top:1.2em}
+}
+@media(max-width:1080px){
+ .about-card .ornament>.eyebrow{margin-inline-start:30px}
+ .about-card .small span{display:block}
+ .about-card .small span:not(:last-child)::after{content:none}
+}
+@media(max-width:640px){
+ .about-card .ornament>.eyebrow{margin-inline-start:0;text-align:center}
+ .about-card .about-layout p br{display:none}
+ body:has(.cv-graphic,.poster-links) #to-top{right:max(3px,env(safe-area-inset-right));width:clamp(32px,9vw,44px);height:clamp(32px,9vw,44px)}
+ body:has(.poster-links) #to-top:not(:hover):not(:focus-visible){opacity:.68}
+ body:has(.cv-graphic,.poster-links) #to-top svg{width:18px;height:18px}
+}
+@media(min-width:641px) and (max-width:1080px){
+ .about-card{aspect-ratio:auto;min-height:480px}
+ .about-card .ornament{min-height:425px}
+ .about-card .about-layout{margin-top:14px}
+ .cv-choices{margin-top:22px}
+ .site-header:has(.poster-links){gap:5px 12px;flex-wrap:wrap;padding-block:12px}
+ .site-header .poster-links{gap:4px clamp(10px,1.2vw,16px)}
+ .poster-card,.poster-chapter{min-height:0}
+ .poster-card .project-card-copy,.poster-chapter .chapter-copy{padding:36px 26px 62px}
+ .poster-chapter .chapter-copy h2{margin-top:22px}
+ .poster-chapter .script{margin-bottom:16px}
+ .poster-chapter .poster-pair{margin-top:24px}
+}
+@media(max-width:820px){
+ .cv-toolbar{grid-template-columns:1fr auto;gap:10px;margin-top:10px;margin-bottom:12px}
+ .cv-switch{grid-column:1/-1;grid-row:2}
+ .cv-switch a{flex:1;text-align:center;font-size:14px;padding:10px 3px}
+ .cv-toolbar .back,.cv-toolbar .cv-download{font-size:13px;line-height:1.6;min-height:32px;display:flex;align-items:center}
+}
+@media(max-width:640px){
+ .about-card .ornament{min-height:324px;padding:26px 23px 20px}
+ .about-card .about-layout{margin-top:12px}
+ .cv-choices{justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:4px}
+ .cv-choices a{font-size:clamp(11px,3.1vw,13px);gap:.35em}
+ .site-header .poster-links{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;text-align:center;font-size:clamp(11px,2.8vw,13px)}
+ .poster-links a{padding:5px 0}
+ .site-header .poster-links a:last-child{font-size:clamp(10px,2.75vw,13px)}
+ .poster-heading{padding:14px 0 22px}
+ .graphic-resume-link{font-size:13px}
+ .poster-chapter .poster-pair{gap:8%;margin-top:18px}
+ .poster-chapter .poster-pair img{width:44%}
+ .poster-card .project-card-copy,.poster-chapter .chapter-copy{padding:22px 14px 50px}
+ .poster-card .script,.poster-chapter .script{font-size:clamp(16px,4.6vw,22px);margin-bottom:14px}
+ .poster-card h2,.poster-chapter .chapter-copy h2{font-size:clamp(22px,5.5vw,29px);margin:20px 0 12px}
+ .poster-card .page-action,.poster-chapter .page-action{font-size:11px;right:14px}
+ .poster-card .eyebrow{letter-spacing:.06em}
+ .cv-thumbs{gap:.75em .55em}
+ .cv-graphic .cv-work-title h2{font-size:1.28em}
+ .cv-graphic .graphic-work p{font-size:1em}
+ .cv-graphic .graphic-work h3 small{font-size:.87em}
+}
+@media(max-width:375px){
+ .about-card .ornament{padding-inline:16px}
+ .about-card .about-layout{gap:9px}
+ .cv-choices a{font-size:11.5px}
+ .poster-card .project-card-copy,.poster-chapter .chapter-copy{padding-inline:11px}
+ .poster-card .eyebrow{font-size:8px;letter-spacing:0}
+ .cv-graphic .graphic-work h3{font-size:13.5px}
+}
+
