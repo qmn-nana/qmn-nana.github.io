@@ -38,7 +38,7 @@ function contentsCard() {
   return `<section class="sheet contents-card" id="contents">
     <p class="script">Contents</p><h2>目录</h2>
     <div class="contents-links" role="navigation" aria-label="作品集目录" tabindex="-1">
-      <a href="#about"><span>01</span>个人简历<small>室内设计 / 平面设计</small></a>
+      <div class="toc-resume"><a href="#about"><span>01</span>个人简历<small>室内设计 ↗</small></a><a class="toc-graphic" href="#about/graphic" aria-label="平面设计简历">平面设计 ↗</a></div>
       <a href="#residential"><span>02</span>居住空间设计<small>Residential Design</small></a>
       <a href="#commercial"><span>03</span>商业空间设计<small>Commercial Design</small></a>
       <a href="#posters"><span>04</span>海报设计<small>Poster Design</small></a>
@@ -102,7 +102,7 @@ function resumeTools(graphic) {
       <a href="#about"${graphic ? '' : ' aria-current="page"'}>室内设计简历</a>
       <a href="#about/graphic"${graphic ? ' aria-current="page"' : ''}>平面设计简历</a>
     </div>
-    ${graphic ? '<a class="cv-download" href="assets/resume-graphic.pdf" download="屈梦娜-平面设计简历.pdf">下载简历 PDF ↓</a>' : ''}
+    ${graphic ? '<a class="cv-download" href="assets/resume-graphic.pdf?v=1216b" download="屈梦娜-平面设计简历.pdf">下载简历 PDF ↓</a>' : ''}
   </div>`;
 }
 
