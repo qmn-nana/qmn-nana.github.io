@@ -207,7 +207,7 @@ function renderAbout(graphic = false) {
       <div class="cv-id">
         <div><strong>屈梦娜</strong><p>求职意向<span>　/　</span><b>${graphic ? '平面设计实习生' : '室内设计师助理'}</b></p></div>
         ${graphic ? `<a class="cv-portrait-link" href="#posters" aria-label="查看全部平面作品">
-          <img src="${asset('portrait')}" alt="屈梦娜简历照片"><span>查看作品 ↗</span>
+          <img src="${asset('portrait')}" alt="屈梦娜简历照片" width="422" height="592"><span>查看作品 ↗</span>
         </a>` : `<img src="${asset('portrait')}" alt="屈梦娜简历照片">`}
       </div>
       <div class="cv-side">
